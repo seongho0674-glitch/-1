@@ -40,6 +40,45 @@
     .header-actions { display:flex; align-items:center; gap:9px; }
     .tab-button { min-height:44px; padding:0 15px; border:1px solid #ded8cb; border-radius:11px; background:transparent; color:#5b574e; font-weight:650; cursor:pointer; }
     .tab-button.active { border-color:var(--green); background:var(--green); color:white; }
+    .recommendation-view { max-width:1050px; margin:0 auto; }
+    .recommendation-intro { margin-bottom:28px; }
+    .reading-tip { display:flex; align-items:flex-start; gap:13px; max-width:760px; margin:20px auto 0; padding:14px 17px; border:1px solid #dfe8dc; border-radius:14px; background:#edf2e9; color:#53634f; text-align:left; font-size:14px; }
+    .reading-tip svg { flex:none; width:19px; height:19px; margin-top:2px; }
+    .recommendation-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 17px; }
+    .filter-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter-chip { min-height:42px; padding:0 15px; border:1px solid #ded8cb; border-radius:999px; background:rgba(255,253,248,.65); color:#615d53; font-size:14px; font-weight:650; cursor:pointer; }
+    .filter-chip.active { border-color:var(--green); background:var(--green); color:#fff; }
+    .book-total { color:var(--muted); font-size:14px; white-space:nowrap; }
+    .book-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
+    .book-card { overflow:hidden; border:1px solid var(--line); border-radius:19px; background:var(--card); box-shadow:0 8px 24px rgba(59,48,31,.045); transition:transform .2s, box-shadow .2s; }
+    .book-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .book-cover { display:flex; align-items:flex-end; min-height:155px; padding:19px; position:relative; overflow:hidden; background:var(--cover,#dce8d8); }
+    .book-cover::before,.book-cover::after { content:""; position:absolute; border:1px solid rgba(255,255,255,.45); border-radius:50%; }
+    .book-cover::before { width:145px; height:145px; top:-60px; right:-24px; }
+    .book-cover::after { width:92px; height:92px; top:-31px; right:4px; }
+    .cover-spine { position:absolute; top:0; bottom:0; left:18px; width:6px; background:rgba(255,255,255,.43); }
+    .cover-mark { position:relative; z-index:1; display:grid; place-items:center; width:57px; height:57px; margin-left:7px; border:1px solid rgba(255,255,255,.67); border-radius:18px 18px 18px 5px; background:rgba(255,255,255,.25); color:#fff; font-family:Georgia,serif; font-size:25px; }
+    .book-cover-label { position:absolute; right:15px; bottom:15px; color:rgba(255,255,255,.88); font-size:12px; font-weight:750; letter-spacing:.08em; }
+    .book-info { padding:17px 18px 19px; }
+    .book-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px; }
+    .book-tag { padding:3px 8px; border-radius:999px; background:#f0eee6; color:#6c665a; font-size:11px; font-weight:700; }
+    .book-title { margin:0; font-size:19px; letter-spacing:-.045em; line-height:1.35; }
+    .book-byline { margin:6px 0 0; color:var(--muted); font-size:13px; }
+    .book-blurb { min-height:49px; margin:12px 0 14px; color:#5d594f; font-size:14px; line-height:1.6; }
+    .book-detail-button { min-height:42px; padding:0 13px; border:1px solid #bac8b8; border-radius:10px; background:#f5f8f2; color:var(--green-dark); font-size:14px; font-weight:700; cursor:pointer; }
+    .book-detail-button:hover { background:#e7efe4; }
+    .no-books { grid-column:1/-1; padding:38px 20px; border:1px dashed #d8d1c4; border-radius:18px; color:var(--muted); text-align:center; }
+    .book-dialog { width:min(100% - 30px, 520px); padding:0; border:1px solid var(--line); border-radius:22px; background:var(--card); color:var(--ink); box-shadow:0 24px 80px rgba(40,35,25,.25); }
+    .book-dialog::backdrop { background:rgba(37,35,29,.48); backdrop-filter:blur(3px); }
+    .dialog-cover { height:120px; background:var(--cover,#dce8d8); }
+    .dialog-content { padding:22px 25px 25px; }
+    .dialog-close { float:right; display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--ink); font-size:22px; cursor:pointer; }
+    .dialog-content h2 { margin:0; padding-right:50px; font-family:Georgia,"Batang",serif; font-size:28px; line-height:1.3; }
+    .dialog-byline { margin:7px 0 20px; color:var(--muted); font-size:14px; }
+    .dialog-description { margin:0; color:#4f4b43; line-height:1.8; }
+    .dialog-question { margin:18px 0 20px; padding:14px 16px; border-left:3px solid var(--gold); background:#fff8e8; color:#66583d; font-size:14px; }
+    .want-button { width:100%; min-height:50px; border:0; border-radius:12px; background:var(--green); color:white; font-weight:750; cursor:pointer; }
+    .want-button.saved { background:#e6eee3; color:var(--green-dark); }
     main { padding-top:43px; }
     .intro { max-width:700px; margin:0 auto 30px; text-align:center; }
     .eyebrow { display:inline-flex; align-items:center; gap:8px; margin-bottom:11px; color:var(--green); font-size:14px; font-weight:750; letter-spacing:.04em; }
@@ -124,7 +163,16 @@
       header { padding-bottom:17px; }
       .header-note { display:none; }
       .header-actions { gap:6px; }
-      .tab-button { min-height:40px; padding:0 11px; font-size:14px; }
+      .tab-button { min-height:40px; padding:0 9px; font-size:13px; }
+      .recommendation-view { width:100%; }
+      .recommendation-toolbar { align-items:flex-start; flex-direction:column; gap:10px; }
+      .filter-list { gap:6px; }
+      .filter-chip { min-height:39px; padding:0 12px; font-size:13px; }
+      .book-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+      .book-cover { min-height:123px; }
+      .book-info { padding:14px; }
+      .book-title { font-size:17px; }
+      .book-blurb { min-height:0; font-size:13px; }
       main { padding-top:32px; }
       .intro { margin-bottom:23px; }
       .intro p { font-size:15px; }
@@ -140,6 +188,7 @@
       .history-sentence { grid-column:1; }
       .history-votes { grid-column:2; grid-row:2; }
     }
+    @media (max-width:430px) { .book-grid { grid-template-columns:1fr; } .book-cover { min-height:145px; } }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
   </style>
 </head>
@@ -152,6 +201,7 @@
       </a>
       <div class="header-actions">
         <span class="header-note">오늘 만난 문장을 천천히 모아요</span>
+        <button class="tab-button" id="books-tab" type="button">책 추천</button>
         <button class="tab-button active" id="student-tab" type="button">오늘</button>
         <button class="tab-button" id="admin-tab" type="button">관리자</button>
       </div>
@@ -217,6 +267,21 @@
       <p class="footer-note">오늘 날짜의 문장과 투표만 보여요. 지난 날짜의 결과는 관리자 탭에서 확인할 수 있어요.</p>
       </div>
 
+      <section class="recommendation-view" id="books-view" hidden>
+        <div class="intro recommendation-intro">
+          <div class="eyebrow">3·4학년을 위한 책장</div>
+          <h1>다음 책은<br>무엇을 읽어볼까요?</h1>
+          <p>모험과 우정, 마음이 자라는 이야기를 골라봤어요.</p>
+          <div class="reading-tip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 14.6 9l5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>어떤 책이 나에게 맞을지 모르겠다면, 제목을 눌러 줄거리와 읽을 때 생각해 볼 질문을 살펴보세요.</span></div>
+        </div>
+        <div class="recommendation-toolbar">
+          <div class="filter-list" id="book-filters" aria-label="책 주제 선택"></div>
+          <span class="book-total" id="book-total"></span>
+        </div>
+        <div class="book-grid" id="book-grid"></div>
+        <p class="footer-note">학년 추천은 읽기 수준을 고르는 참고예요. 책의 느낌은 사람마다 다를 수 있어요.</p>
+      </section>
+
       <section class="admin-view" id="admin-view" hidden>
         <div class="intro">
           <div class="eyebrow">관리자 전용</div>
@@ -237,6 +302,19 @@
     </main>
   </div>
 
+  <dialog class="book-dialog" id="book-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-cover" id="dialog-cover"></div>
+    <div class="dialog-content">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="닫기">×</button>
+      <div class="book-tags" id="dialog-tags"></div>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-byline" id="dialog-byline"></p>
+      <p class="dialog-description" id="dialog-description"></p>
+      <p class="dialog-question" id="dialog-question"></p>
+      <button class="want-button" id="want-button" type="button">읽고 싶어요</button>
+    </div>
+  </dialog>
+
   <script>
     const VOTER_KEY = 'book-note-voter-v1';
     const ADMIN_TOKEN_KEY = 'book-note-admin-token-v1';
@@ -252,9 +330,193 @@
     const adminView = document.querySelector('#admin-view');
     const studentTab = document.querySelector('#student-tab');
     const adminTab = document.querySelector('#admin-tab');
+    const booksTab = document.querySelector('#books-tab');
+    const booksView = document.querySelector('#books-view');
     const adminForm = document.querySelector('#admin-form');
     const adminState = document.querySelector('#admin-state');
     const adminHistory = document.querySelector('#admin-history');
+    const bookGrid = document.querySelector('#book-grid');
+    const bookFilters = document.querySelector('#book-filters');
+    const bookDialog = document.querySelector('#book-dialog');
+    const wantButton = document.querySelector('#want-button');
+
+    const books = [
+      {
+        title: '만복이네 떡집', author: '김리리', publisher: '비룡소', mark: '떡', color: '#b97a56',
+        category: '우정·마음', tags: ['우정', '마음 성장'],
+        blurb: '마음과 달리 말이 거칠게 나오는 만복이에게 신기한 떡집이 나타나요.',
+        description: '말썽꾸러기 만복이가 신기한 떡을 하나씩 맛보며 친구와 가족을 대하는 마음을 배워가는 이야기예요. 재미있는 상상과 따뜻한 변화가 함께 있어요.',
+        question: '만복이처럼 내 마음과 다르게 말이 나온 적이 있나요? 그때 어떤 기분이었나요?'
+      },
+      {
+        title: '푸른 사자 와니니', author: '이현', publisher: '창비', mark: '와', color: '#66866d',
+        category: '모험·동물', tags: ['모험', '동물'],
+        blurb: '초원의 작은 사자 와니니가 친구들과 함께 자기만의 길을 찾아가요.',
+        description: '무리에서 쫓겨난 어린 사자 와니니가 여러 동물 친구를 만나며 세상에서 살아가는 법을 배워요. 초원의 풍경과 생명들의 관계를 따라가는 모험 이야기예요.',
+        question: '와니니가 혼자일 때와 친구를 만났을 때, 무엇이 달라졌을까요?'
+      },
+      {
+        title: '이상한 과자 가게 전천당', author: '히로시마 레이코 · 옮김 김정화', publisher: '길벗스쿨', mark: '福', color: '#b86155',
+        category: '상상·모험', tags: ['상상', '연작 동화'],
+        blurb: '행운의 손님만 찾아갈 수 있는 수상한 과자 가게의 이야기예요.',
+        description: '신비한 과자를 손에 넣은 사람들에게 어떤 일이 생길까요? 한 편씩 이어지는 이야기를 읽으며 선택과 욕심, 행운에 대해 생각해 볼 수 있어요.',
+        question: '원하는 것을 이루어 주는 과자가 있다면, 어떤 과자를 고르고 싶나요?'
+      },
+      {
+        title: '책 먹는 여우', author: '프란치스카 비어만 · 옮김 김경연', publisher: '주니어김영사', mark: '책', color: '#d09a55',
+        category: '상상·모험', tags: ['유머', '책 이야기'],
+        blurb: '책을 너무 좋아해 책을 먹어버리는 여우 아저씨의 유쾌한 이야기예요.',
+        description: '책을 읽고 소금과 후추를 뿌려 먹는 여우 아저씨가 새로운 이야기를 찾아 나서요. 책을 사랑하는 마음을 엉뚱하고 재미있게 그려낸 이야기예요.',
+        question: '내가 좋아하는 책을 음식에 빗댄다면 어떤 맛일까요?'
+      },
+      {
+        title: '5번 레인', author: '은소홀', publisher: '문학동네', mark: '5', color: '#5790a0',
+        category: '성장·도전', tags: ['도전', '수영'],
+        blurb: '수영을 좋아하는 초등학생 나루가 기록과 친구 사이에서 고민해요.',
+        description: '수영 선수 나루가 경기와 친구 관계를 겪으며 자신에게 정말 중요한 것이 무엇인지 찾아가는 이야기예요. 노력과 경쟁, 우정에 대해 함께 생각해 볼 수 있어요.',
+        question: '내가 좋아하는 일을 할 때, 결과와 과정 중 무엇이 더 중요할까요?'
+      },
+      {
+        title: '긴긴밤', author: '루리', publisher: '문학동네', mark: '밤', color: '#53647e',
+        category: '우정·마음', tags: ['우정', '생명'],
+        blurb: '코뿔소와 어린 펭귄이 서로를 의지하며 바다를 향해 가요.',
+        description: '세상에 마지막 하나 남은 코뿔소와 어린 펭귄이 만나 서로의 곁을 지키는 이야기예요. 함께한다는 것과 생명을 돌보는 마음을 깊이 느낄 수 있어요.',
+        question: '누군가 곁에 있어 주어서 힘이 났던 순간이 있나요?'
+      },
+      {
+        title: '수일이와 수일이', author: '김우경', publisher: '우리교육', mark: '수', color: '#8c7aa7',
+        category: '상상·모험', tags: ['상상', '나 자신'],
+        blurb: '나와 똑같이 생긴 또 다른 내가 나타난다면 어떤 일이 생길까요?',
+        description: '학원에 가기 싫은 수일이가 꾀를 내다가 자기와 똑같은 존재를 만나게 돼요. 익숙한 일상에서 출발하는 판타지 모험으로, 나답게 산다는 것을 생각하게 해요.',
+        question: '나와 똑같은 친구가 하루 동안 대신해 준다면 무엇을 부탁하고 싶나요?'
+      },
+      {
+        title: '불량한 자전거 여행', author: '김남중', publisher: '창비', mark: '길', color: '#6a8b9a',
+        category: '성장·도전', tags: ['여행', '가족'],
+        blurb: '자전거 여행길에서 새로운 사람과 풍경을 만나며 자라는 이야기예요.',
+        description: '집을 떠나 자전거 여행에 나선 호진이가 길 위에서 여러 사람을 만나고 자기 마음을 들여다봐요. 여행을 통해 가족과 나 자신을 새롭게 바라보게 되는 성장 이야기예요.',
+        question: '여행을 떠난다면 누구와 함께 가고, 무엇을 가장 보고 싶나요?'
+      }
+    ];
+    const bookCategories = ['전체', '상상·모험', '우정·마음', '성장·도전', '모험·동물'];
+    let selectedCategory = '전체';
+    let selectedBook = null;
+    const savedBooks = new Set(JSON.parse(localStorage.getItem('book-note-wishlist-v1') || '[]'));
+
+    function renderBookFilters() {
+      bookFilters.replaceChildren();
+      bookCategories.forEach((category) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = `filter-chip${category === selectedCategory ? ' active' : ''}`;
+        chip.textContent = category;
+        chip.setAttribute('aria-pressed', String(category === selectedCategory));
+        chip.addEventListener('click', () => {
+          selectedCategory = category;
+          renderBookFilters();
+          renderBooks();
+        });
+        bookFilters.append(chip);
+      });
+    }
+
+    function renderBooks() {
+      const shownBooks = selectedCategory === '전체'
+        ? books
+        : books.filter((book) => book.category === selectedCategory);
+      document.querySelector('#book-total').textContent = `${shownBooks.length}권 추천`;
+      bookGrid.replaceChildren();
+      if (!shownBooks.length) {
+        const empty = document.createElement('p');
+        empty.className = 'no-books';
+        empty.textContent = '이 주제의 추천 책을 준비하고 있어요.';
+        bookGrid.append(empty);
+        return;
+      }
+      shownBooks.forEach((book) => {
+        const card = document.createElement('article');
+        card.className = 'book-card';
+        const cover = document.createElement('div');
+        cover.className = 'book-cover';
+        cover.style.setProperty('--cover', book.color);
+        cover.setAttribute('aria-hidden', 'true');
+        const spine = document.createElement('span');
+        spine.className = 'cover-spine';
+        const mark = document.createElement('span');
+        mark.className = 'cover-mark';
+        mark.textContent = book.mark;
+        const label = document.createElement('span');
+        label.className = 'book-cover-label';
+        label.textContent = '3·4학년 추천';
+        cover.append(spine, mark, label);
+
+        const info = document.createElement('div');
+        info.className = 'book-info';
+        const tags = document.createElement('div');
+        tags.className = 'book-tags';
+        book.tags.forEach((tag) => {
+          const tagElement = document.createElement('span');
+          tagElement.className = 'book-tag';
+          tagElement.textContent = tag;
+          tags.append(tagElement);
+        });
+        const title = document.createElement('h2');
+        title.className = 'book-title';
+        title.textContent = book.title;
+        const byline = document.createElement('p');
+        byline.className = 'book-byline';
+        byline.textContent = `${book.author} · ${book.publisher}`;
+        const blurb = document.createElement('p');
+        blurb.className = 'book-blurb';
+        blurb.textContent = book.blurb;
+        const detail = document.createElement('button');
+        detail.type = 'button';
+        detail.className = 'book-detail-button';
+        detail.textContent = '책 자세히 보기';
+        detail.addEventListener('click', () => openBook(book));
+        info.append(tags, title, byline, blurb, detail);
+        card.append(cover, info);
+        bookGrid.append(card);
+      });
+    }
+
+    function openBook(book) {
+      selectedBook = book;
+      document.querySelector('#dialog-cover').style.setProperty('--cover', book.color);
+      document.querySelector('#dialog-title').textContent = book.title;
+      document.querySelector('#dialog-byline').textContent = `${book.author} · ${book.publisher}`;
+      document.querySelector('#dialog-description').textContent = book.description;
+      document.querySelector('#dialog-question').textContent = `읽기 질문 · ${book.question}`;
+      const tags = document.querySelector('#dialog-tags');
+      tags.replaceChildren();
+      book.tags.forEach((tag) => {
+        const item = document.createElement('span');
+        item.className = 'book-tag';
+        item.textContent = tag;
+        tags.append(item);
+      });
+      updateWantButton();
+      bookDialog.showModal();
+    }
+
+    function updateWantButton() {
+      const saved = selectedBook && savedBooks.has(selectedBook.title);
+      wantButton.classList.toggle('saved', Boolean(saved));
+      wantButton.textContent = saved ? '읽고 싶은 책에 담았어요' : '읽고 싶어요';
+    }
+
+    wantButton.addEventListener('click', () => {
+      if (!selectedBook) return;
+      if (savedBooks.has(selectedBook.title)) savedBooks.delete(selectedBook.title);
+      else savedBooks.add(selectedBook.title);
+      localStorage.setItem('book-note-wishlist-v1', JSON.stringify([...savedBooks]));
+      updateWantButton();
+    });
+
+    document.querySelector('#dialog-close').addEventListener('click', () => bookDialog.close());
+    bookDialog.addEventListener('click', (event) => {
+      if (event.target === bookDialog) bookDialog.close();
+    });
 
     function deviceId() {
       let id = localStorage.getItem(VOTER_KEY);
@@ -454,15 +716,29 @@
     studentTab.addEventListener('click', () => {
       studentView.hidden = false;
       adminView.hidden = true;
+      booksView.hidden = true;
       studentTab.classList.add('active');
       adminTab.classList.remove('active');
+      booksTab.classList.remove('active');
+    });
+
+    booksTab.addEventListener('click', () => {
+      studentView.hidden = true;
+      adminView.hidden = true;
+      booksView.hidden = false;
+      studentTab.classList.remove('active');
+      adminTab.classList.remove('active');
+      booksTab.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     adminTab.addEventListener('click', () => {
       studentView.hidden = true;
       adminView.hidden = false;
+      booksView.hidden = true;
       studentTab.classList.remove('active');
       adminTab.classList.add('active');
+      booksTab.classList.remove('active');
     });
 
     async function loadHistory(token) {
@@ -521,6 +797,8 @@
       }
     });
 
+    renderBookFilters();
+    renderBooks();
     loadToday();
   </script>
 </body>
