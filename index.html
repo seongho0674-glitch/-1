@@ -483,6 +483,66 @@
       .footer-note { grid-column:1 / -1; }
     }
     #student-view[hidden],.recommendation-view[hidden],.admin-view[hidden] { display:none !important; }
+    /* 남색 단색 계열과 두 줄 브랜드 */
+    :root {
+      --paper:#f4f6fa;
+      --card:#ffffff;
+      --ink:#263650;
+      --muted:#56647a;
+      --line:#d9e0eb;
+      --green:#344b72;
+      --green-dark:#293d60;
+      --green-pale:#edf1f7;
+      --green-light:#d8e0ec;
+      --green-mid:#7485a2;
+      --green-deep:#293d60;
+      --soft-green:#edf1f7;
+      --gold:#344b72;
+      --shadow:0 8px 24px rgba(38,54,80,.07);
+    }
+    body { background:var(--paper); color:var(--ink); }
+    .brand { display:flex; align-items:center; gap:11px; }
+    .brand-name { display:flex; flex-direction:column; align-items:flex-start; font-size:16px; font-weight:750; line-height:1.15; letter-spacing:.01em; }
+    .brand-name span:last-child { color:var(--muted); font-size:14px; font-weight:600; }
+    .brand-mark { background:var(--green); }
+    .header-note { color:var(--muted); }
+    .tab-button { color:var(--green-deep); }
+    .tab-button:hover { border-color:var(--green-mid); background:var(--green-pale); }
+    .tab-button.active { border-color:var(--green); background:var(--green); }
+    .eyebrow,.winner-kicker { color:var(--green-deep); }
+    .eyebrow::before,.eyebrow::after { background:var(--green-light); }
+    .winner-panel { border-color:var(--green-light); background:var(--green-pale); }
+    .winner-panel::after { color:rgba(52,75,114,.08); }
+    .winner-text,.winner-meta { color:var(--ink); }
+    .panel,.book-card { border-color:var(--line); }
+    .section-label h2,.list-heading h2,.feedback-heading h2,.book-title,.admin-panel h2 { color:var(--ink); }
+    textarea { border-color:var(--line); color:var(--ink); }
+    textarea:focus,.admin-form input:focus { border-color:var(--green-mid); box-shadow:0 0 0 3px rgba(52,75,114,.13); }
+    :focus-visible { outline-color:var(--green-mid); }
+    .save-button,.want-button,.admin-form button { background:var(--green); }
+    .save-button:hover,.want-button:hover,.admin-form button:hover { background:var(--green-dark); }
+    .feedback-panel,.reading-tip { border-color:var(--green-light); background:var(--green-pale); }
+    .feedback-icon { background:var(--green-light); color:var(--green-deep); }
+    .feedback-copy,.dialog-question { color:var(--green-deep); }
+    .count,.vote-count,.book-tag { background:var(--green-pale); color:var(--green-deep); }
+    .vote-button,.book-detail-button,.filter-chip { border-color:var(--green-light); color:var(--green-deep); }
+    .vote-button,.book-detail-button { background:var(--green-pale); }
+    .vote-button:hover:not(:disabled),.book-detail-button:hover { background:var(--green-light); }
+    .filter-chip.active { border-color:var(--green); background:var(--green); }
+    .book-cover,.dialog-cover { background:var(--green) !important; }
+    .book-cover::before,.book-cover::after { border-color:rgba(255,255,255,.2); }
+    .cover-spine { background:rgba(255,255,255,.17); }
+    .cover-mark { background:rgba(255,255,255,.12); }
+    .book-cover-label { color:rgba(255,255,255,.88); }
+    .dialog-question { border-left-color:var(--green); background:var(--green-pale); }
+    .want-button.saved { background:var(--green-pale); color:var(--green-deep); }
+    .history-row { border-top-color:var(--line); }
+    @media (max-width:520px) {
+      .brand { font-size:inherit; }
+      .brand-name { font-size:14px; }
+      .brand-name span:last-child { font-size:12px; }
+      .brand-mark { width:40px; height:40px; }
+    }
   </style>
 </head>
 <body>
@@ -490,7 +550,7 @@
     <header>
       <a class="brand" href="#top" aria-label="책장 노트 홈">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.8c2.6-.8 4.9-.4 7 1.1v12c-2.1-1.5-4.4-1.9-7-1.1v-12Zm14 0c-2.6-.8-4.9-.4-7 1.1v12c2.1-1.5 4.4-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7v12" stroke="currentColor" stroke-width="1.5"/></svg></span>
-        <span>책장 노트</span>
+        <span class="brand-name"><span>책장</span><span>노트</span></span>
       </a>
       <div class="header-actions">
         <span class="header-note">오늘 만난 문장을 천천히 모아요</span>
@@ -562,7 +622,7 @@
 
       <section class="recommendation-view" id="books-view" hidden>
         <div class="intro recommendation-intro">
-          <div class="eyebrow">3·4학년을 위한 책장</div>
+          <div class="eyebrow">오늘의 책 추천</div>
           <h1>다음 책은<br>무엇을 읽어볼까요?</h1>
           <p>모험과 우정, 마음이 자라는 이야기를 골라봤어요.</p>
           <div class="reading-tip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 14.6 9l5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>어떤 책이 나에게 맞을지 모르겠다면, 제목을 눌러 줄거리와 읽을 때 생각해 볼 질문을 살펴보세요.</span></div>
@@ -572,7 +632,7 @@
           <span class="book-total" id="book-total"></span>
         </div>
         <div class="book-grid" id="book-grid"></div>
-        <p class="footer-note">학년 추천은 읽기 수준을 고르는 참고예요. 책의 느낌은 사람마다 다를 수 있어요.</p>
+        <p class="footer-note">책은 읽는 사람마다 다르게 다가올 수 있어요.</p>
       </section>
 
       <section class="admin-view" id="admin-view" hidden>
@@ -740,7 +800,7 @@
         mark.textContent = book.mark;
         const label = document.createElement('span');
         label.className = 'book-cover-label';
-        label.textContent = '3·4학년 추천';
+        label.textContent = '오늘의 추천';
         cover.append(spine, mark, label);
 
         const info = document.createElement('div');
