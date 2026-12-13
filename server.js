@@ -4,6 +4,9 @@ const path = require('node:path');
 
 const root = __dirname;
 const port = Number(process.env.PORT || 3000);
+const dataDirectory = path.join(root, 'data');
+const dataPath = path.join(dataDirectory, 'reading-data.json');
+const adminSessions = new Map();
 
 function loadLocalEnv() {
   try {
@@ -35,7 +38,189 @@ function sendJson(res, status, payload) {
   res.end(JSON.stringify(payload));
 }
 
+function localDateKey(date = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(date);
+}
+
+function readStore() {
+  try {
+    const value = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    return value && typeof value.days === 'object' ? value : { days: {} };
+  } catch {
+    return { days: {} };
+  }
+}
+
+function writeStore(store) {
+  fs.mkdirSync(dataDirectory, { recursive: true });
+  const temporaryPath = `${dataPath}.tmp`;
+  fs.writeFileSync(temporaryPath, JSON.stringify(store, null, 2));
+  fs.renameSync(temporaryPath, dataPath);
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 12_000) {
+        reject(new Error('BODY_TOO_LARGE'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      try { resolve(JSON.parse(body || '{}')); }
+      catch { reject(new Error('INVALID_JSON')); }
+    });
+    req.on('error', reject);
+  });
+}
+
+function getDay(store, dayKey) {
+  if (!store.days[dayKey]) store.days[dayKey] = { entries: [], votedDevices: [] };
+  return store.days[dayKey];
+}
+
+function publicEntry(entry, day, voterId) {
+  return {
+    id: entry.id,
+    sentence: entry.sentence,
+    feedback: entry.feedback,
+    createdAt: entry.createdAt,
+    votes: entry.votes.length,
+    voted: day.votedDevices.includes(voterId)
+  };
+}
+
+function winnerFor(day) {
+  if (!day?.entries?.length) return null;
+  return [...day.entries].sort((a, b) => b.votes.length - a.votes.length || a.createdAt.localeCompare(b.createdAt))[0];
+}
+
+function isAdmin(req) {
+  const token = req.headers['x-admin-token'];
+  return typeof token === 'string' && adminSessions.has(token);
+}
+
+async function handleApi(req, res, pathname) {
+  if (req.method === 'GET' && pathname === '/api/today') {
+    const store = readStore();
+    const dayKey = localDateKey();
+    const day = getDay(store, dayKey);
+    const voterId = new URL(req.url, 'http://localhost').searchParams.get('voterId') || '';
+    const winner = winnerFor(day);
+    return sendJson(res, 200, {
+      date: dayKey,
+      entries: day.entries.map((entry) => publicEntry(entry, day, voterId)),
+      winner: winner ? { sentence: winner.sentence, votes: winner.votes.length } : null,
+      hasVoted: day.votedDevices.includes(voterId)
+    });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/entries') {
+    try {
+      const { sentence, feedback } = await readBody(req);
+      if (typeof sentence !== 'string' || !sentence.trim() || sentence.trim().length > 300) {
+        return sendJson(res, 400, { error: 'INVALID_SENTENCE' });
+      }
+      const store = readStore();
+      const dayKey = localDateKey();
+      const day = getDay(store, dayKey);
+      const normalized = sentence.trim();
+      const duplicate = day.entries.find((entry) => entry.sentence.toLocaleLowerCase() === normalized.toLocaleLowerCase());
+      if (duplicate) return sendJson(res, 409, { error: 'DUPLICATE_ENTRY' });
+      const entry = {
+        id: require('node:crypto').randomUUID(),
+        sentence: normalized,
+        feedback: typeof feedback === 'string' ? feedback.slice(0, 500) : '',
+        createdAt: new Date().toISOString(),
+        votes: []
+      };
+      day.entries.push(entry);
+      writeStore(store);
+      return sendJson(res, 201, { entry: publicEntry(entry, day, '') });
+    } catch {
+      return sendJson(res, 400, { error: 'INVALID_REQUEST' });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/vote') {
+    try {
+      const { entryId, voterId } = await readBody(req);
+      if (typeof voterId !== 'string' || voterId.length < 12 || voterId.length > 100) {
+        return sendJson(res, 400, { error: 'INVALID_VOTER' });
+      }
+      const store = readStore();
+      const dayKey = localDateKey();
+      const day = getDay(store, dayKey);
+      if (day.votedDevices.includes(voterId)) return sendJson(res, 409, { error: 'ALREADY_VOTED' });
+      const entry = day.entries.find((item) => item.id === entryId);
+      if (!entry) return sendJson(res, 404, { error: 'ENTRY_NOT_FOUND' });
+      entry.votes.push(voterId);
+      day.votedDevices.push(voterId);
+      writeStore(store);
+      const winner = winnerFor(day);
+      return sendJson(res, 200, {
+        entries: day.entries.map((item) => publicEntry(item, day, voterId)),
+        winner: winner ? { sentence: winner.sentence, votes: winner.votes.length } : null
+      });
+    } catch {
+      return sendJson(res, 400, { error: 'INVALID_REQUEST' });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/admin/login') {
+    if (!process.env.ADMIN_PASSWORD) return sendJson(res, 503, { error: 'ADMIN_PASSWORD_MISSING' });
+    try {
+      const { password } = await readBody(req);
+      const supplied = Buffer.from(String(password || ''));
+      const expected = Buffer.from(process.env.ADMIN_PASSWORD);
+      const crypto = require('node:crypto');
+      if (supplied.length !== expected.length || !crypto.timingSafeEqual(supplied, expected)) {
+        return sendJson(res, 401, { error: 'INVALID_PASSWORD' });
+      }
+      const token = crypto.randomBytes(32).toString('hex');
+      adminSessions.set(token, Date.now() + 8 * 60 * 60 * 1000);
+      return sendJson(res, 200, { token });
+    } catch {
+      return sendJson(res, 400, { error: 'INVALID_REQUEST' });
+    }
+  }
+
+  if (req.method === 'GET' && pathname === '/api/admin/history') {
+    if (!isAdmin(req)) return sendJson(res, 401, { error: 'ADMIN_LOGIN_REQUIRED' });
+    const token = req.headers['x-admin-token'];
+    if (adminSessions.get(token) < Date.now()) {
+      adminSessions.delete(token);
+      return sendJson(res, 401, { error: 'ADMIN_LOGIN_REQUIRED' });
+    }
+    const store = readStore();
+    const history = Object.entries(store.days)
+      .map(([date, day]) => {
+        const winner = winnerFor(day);
+        return winner ? {
+          date,
+          sentence: winner.sentence,
+          votes: winner.votes.length,
+          submissionCount: day.entries.length
+        } : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.date.localeCompare(a.date));
+    return sendJson(res, 200, { history });
+  }
+
+  return false;
+}
+
 const server = http.createServer(async (req, res) => {
+  const pathname = new URL(req.url || '/', 'http://localhost').pathname;
+  if (pathname.startsWith('/api/')) {
+    const handled = await handleApi(req, res, pathname);
+    if (handled !== false) return;
+  }
   if (req.method === 'POST' && req.url === '/api/feedback') {
     if (!process.env.UPSTAGE_API_KEY) {
       return sendJson(res, 503, { error: 'AI_KEY_MISSING' });

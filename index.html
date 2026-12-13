@@ -37,6 +37,9 @@
     .brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:14px; color:white; background:var(--green); }
     .brand-mark svg { width:23px; height:23px; }
     .header-note { color:var(--muted); font-size:14px; }
+    .header-actions { display:flex; align-items:center; gap:9px; }
+    .tab-button { min-height:44px; padding:0 15px; border:1px solid #ded8cb; border-radius:11px; background:transparent; color:#5b574e; font-weight:650; cursor:pointer; }
+    .tab-button.active { border-color:var(--green); background:var(--green); color:white; }
     main { padding-top:43px; }
     .intro { max-width:700px; margin:0 auto 30px; text-align:center; }
     .eyebrow { display:inline-flex; align-items:center; gap:8px; margin-bottom:11px; color:var(--green); font-size:14px; font-weight:750; letter-spacing:.04em; }
@@ -67,6 +70,35 @@
     .notice.error { color:#8a3d33; background:#fbefec; }
     .notice.success { color:var(--green-dark); background:var(--soft-green); }
     .side-column { display:grid; gap:18px; }
+    .winner-panel { position:relative; overflow:hidden; margin:0 0 22px; padding:25px 30px; border:1px solid #e8d7ad; border-radius:20px; background:#fff9e9; box-shadow:var(--shadow); }
+    .winner-panel::after { content:"“"; position:absolute; right:24px; top:-24px; color:rgba(215,166,75,.18); font-family:Georgia,serif; font-size:150px; line-height:1; pointer-events:none; }
+    .winner-kicker { display:flex; align-items:center; gap:8px; margin:0 0 8px; color:#98702a; font-size:13px; font-weight:750; letter-spacing:.04em; }
+    .winner-kicker svg { width:17px; height:17px; }
+    .winner-text { position:relative; z-index:1; margin:0; max-width:850px; font-family:Georgia,"Batang",serif; font-size:clamp(21px,3vw,29px); line-height:1.55; }
+    .winner-meta { margin:9px 0 0; color:#83775e; font-size:13px; }
+    .vote-help { margin:0; padding:0 20px 15px; color:var(--muted); font-size:13px; }
+    .candidate { padding:16px 20px; border-bottom:1px solid #f0ece4; }
+    .candidate:last-child { border-bottom:0; }
+    .candidate-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .candidate-text { margin:0; font-family:Georgia,"Batang",serif; font-size:17px; line-height:1.6; overflow-wrap:anywhere; }
+    .vote-count { flex:none; min-width:50px; padding:4px 9px; border-radius:999px; background:#f3f0e8; color:#6c665a; text-align:center; font-size:12px; font-weight:700; }
+    .vote-button { min-height:42px; margin-top:11px; padding:0 13px; border:1px solid #b8c8b8; border-radius:10px; background:#f5f8f2; color:var(--green-dark); font-size:14px; font-weight:700; cursor:pointer; }
+    .vote-button:hover:not(:disabled) { background:#e7efe4; }
+    .vote-button:disabled { opacity:.63; cursor:default; }
+    .admin-view { max-width:780px; margin:0 auto; }
+    .admin-panel { padding:clamp(22px,4vw,34px); }
+    .admin-panel h2 { margin:0 0 7px; font-size:23px; }
+    .admin-subtitle { margin:0 0 22px; color:var(--muted); font-size:15px; }
+    .admin-form { display:flex; gap:10px; }
+    .admin-form input { min-width:0; flex:1; min-height:50px; padding:0 14px; border:1px solid #dcd5c8; border-radius:11px; outline:none; background:#fffefa; font:inherit; }
+    .admin-form input:focus { border-color:#78917d; box-shadow:0 0 0 4px rgba(66,101,77,.11); }
+    .admin-form button { min-height:50px; padding:0 20px; border:0; border-radius:11px; background:var(--green); color:white; font-weight:750; cursor:pointer; }
+    .admin-history { margin-top:22px; }
+    .history-row { display:grid; grid-template-columns:155px 1fr auto; gap:14px; padding:15px 0; border-top:1px solid var(--line); align-items:start; }
+    .history-date { color:var(--muted); font-size:14px; }
+    .history-sentence { margin:0; font-family:Georgia,"Batang",serif; font-size:17px; line-height:1.55; }
+    .history-votes { color:#827b6d; white-space:nowrap; font-size:13px; }
+    .admin-state { margin-top:14px; color:#8a3d33; font-size:14px; }
     .feedback-panel { min-height:204px; padding:23px; background:#edf2e9; border-color:#dfe8dc; }
     .feedback-heading { display:flex; align-items:center; gap:10px; margin-bottom:13px; }
     .feedback-icon { display:grid; place-items:center; width:37px; height:37px; border-radius:12px; background:#dce8d8; color:var(--green); }
@@ -91,6 +123,8 @@
       .page { width:min(100% - 28px, 560px); padding-top:17px; }
       header { padding-bottom:17px; }
       .header-note { display:none; }
+      .header-actions { gap:6px; }
+      .tab-button { min-height:40px; padding:0 11px; font-size:14px; }
       main { padding-top:32px; }
       .intro { margin-bottom:23px; }
       .intro p { font-size:15px; }
@@ -99,6 +133,12 @@
       textarea { min-height:155px; font-size:19px; }
       .side-column { gap:14px; }
       .feedback-panel { min-height:0; }
+      .winner-panel { margin-bottom:16px; padding:21px; }
+      .admin-form { flex-direction:column; }
+      .history-row { grid-template-columns:1fr auto; gap:4px 10px; }
+      .history-date { grid-column:1 / -1; }
+      .history-sentence { grid-column:1; }
+      .history-votes { grid-column:2; grid-row:2; }
     }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
   </style>
@@ -110,14 +150,25 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.8c2.6-.8 4.9-.4 7 1.1v12c-2.1-1.5-4.4-1.9-7-1.1v-12Zm14 0c-2.6-.8-4.9-.4-7 1.1v12c2.1-1.5 4.4-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7v12" stroke="currentColor" stroke-width="1.5"/></svg></span>
         <span>책장 노트</span>
       </a>
-      <span class="header-note">오늘 만난 문장을 천천히 모아요</span>
+      <div class="header-actions">
+        <span class="header-note">오늘 만난 문장을 천천히 모아요</span>
+        <button class="tab-button active" id="student-tab" type="button">오늘</button>
+        <button class="tab-button" id="admin-tab" type="button">관리자</button>
+      </div>
     </header>
 
     <main id="top">
+      <div id="student-view">
       <section class="intro" aria-labelledby="page-title">
         <div class="eyebrow">나의 독서 기록</div>
         <h1 id="page-title">오늘의 마음에<br>남은 한 줄</h1>
-        <p>책을 읽다가 오래 간직하고 싶은 문장을 적어보세요.</p>
+        <p>오늘의 문장을 나누고, 마음에 드는 문장에 한 표를 보내요.</p>
+      </section>
+
+      <section class="winner-panel" aria-labelledby="winner-heading">
+        <p class="winner-kicker" id="winner-heading"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.2 5.2 5.6.5-4.2 3.7 1.2 5.5-4.8-2.9-4.8 2.9 1.2-5.5-4.2-3.7 5.6-.5L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m5 15-1 6 4-2M19 15l1 6-4-2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>오늘의 문장</p>
+        <p class="winner-text" id="winner-text">오늘의 첫 문장을 기다리고 있어요.</p>
+        <p class="winner-meta" id="winner-meta">친구들이 투표하면 가장 많은 표를 받은 문장이 여기에 보여요.</p>
       </section>
 
       <div class="layout">
@@ -152,7 +203,8 @@
           </section>
 
           <section class="panel list-panel" aria-labelledby="list-title">
-            <div class="list-heading"><h2 id="list-title">차곡차곡 모인 문장</h2><span class="count" id="entry-count">0</span></div>
+            <div class="list-heading"><h2 id="list-title">오늘의 문장 후보</h2><span class="count" id="entry-count">0</span></div>
+            <p class="vote-help">마음에 드는 문장 하나에 투표해 주세요. 브라우저당 한 표예요.</p>
             <div class="entries" id="entries">
               <div class="empty-state" id="empty-state">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5c2.5-.8 4.8-.4 7 1.1v12c-2.2-1.5-4.5-1.9-7-1.1v-12Zm14 0c-2.5-.8-4.8-.4-7 1.1v12c2.2-1.5 4.5-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -162,12 +214,32 @@
           </section>
         </aside>
       </div>
-      <p class="footer-note">기록은 지금 사용 중인 기기에 저장돼요.</p>
+      <p class="footer-note">오늘 날짜의 문장과 투표만 보여요. 지난 날짜의 결과는 관리자 탭에서 확인할 수 있어요.</p>
+      </div>
+
+      <section class="admin-view" id="admin-view" hidden>
+        <div class="intro">
+          <div class="eyebrow">관리자 전용</div>
+          <h1>오늘의 기록을<br>살펴봐요</h1>
+          <p>날짜별로 가장 많은 표를 받은 문장을 확인할 수 있어요.</p>
+        </div>
+        <section class="panel admin-panel" aria-labelledby="admin-heading">
+          <h2 id="admin-heading">관리자 로그인</h2>
+          <p class="admin-subtitle">역대 오늘의 문장 결과는 로그인 후에만 보여요.</p>
+          <form class="admin-form" id="admin-form">
+            <input id="admin-password" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" aria-label="관리자 비밀번호" required>
+            <button type="submit">역대 기록 보기</button>
+          </form>
+          <p class="admin-state" id="admin-state" role="status" aria-live="polite"></p>
+          <div class="admin-history" id="admin-history" hidden></div>
+        </section>
+      </section>
     </main>
   </div>
 
   <script>
-    const STORAGE_KEY = 'book-note-entries-v1';
+    const VOTER_KEY = 'book-note-voter-v1';
+    const ADMIN_TOKEN_KEY = 'book-note-admin-token-v1';
     const form = document.querySelector('#entry-form');
     const textarea = document.querySelector('#sentence');
     const counter = document.querySelector('#counter');
@@ -176,41 +248,120 @@
     const feedbackCopy = document.querySelector('#feedback-copy');
     const feedbackCaption = document.querySelector('#feedback-caption');
     const entriesElement = document.querySelector('#entries');
+    const studentView = document.querySelector('#student-view');
+    const adminView = document.querySelector('#admin-view');
+    const studentTab = document.querySelector('#student-tab');
+    const adminTab = document.querySelector('#admin-tab');
+    const adminForm = document.querySelector('#admin-form');
+    const adminState = document.querySelector('#admin-state');
+    const adminHistory = document.querySelector('#admin-history');
 
-    const dateFormatter = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
-    document.querySelector('#today-date').textContent = dateFormatter.format(new Date());
-
-    function getEntries() {
-      try {
-        const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        return Array.isArray(value) ? value : [];
-      } catch { return []; }
+    function deviceId() {
+      let id = localStorage.getItem(VOTER_KEY);
+      if (!id) {
+        id = crypto.randomUUID();
+        localStorage.setItem(VOTER_KEY, id);
+      }
+      return id;
     }
 
-    function renderEntries() {
-      const entries = getEntries();
+    const voterId = deviceId();
+    const dateFormatter = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+    });
+    document.querySelector('#today-date').textContent = dateFormatter.format(new Date());
+
+    function displayDate(dayKey) {
+      return dateFormatter.format(new Date(`${dayKey}T12:00:00+09:00`));
+    }
+
+    function setNotice(message, kind = 'success') {
+      notice.className = `notice visible ${kind}`;
+      notice.textContent = message;
+    }
+
+    function updateWinner(winner) {
+      const text = document.querySelector('#winner-text');
+      const meta = document.querySelector('#winner-meta');
+      if (!winner) {
+        text.textContent = '오늘의 첫 문장을 기다리고 있어요.';
+        meta.textContent = '친구들이 투표하면 가장 많은 표를 받은 문장이 여기에 보여요.';
+        return;
+      }
+      text.textContent = `“${winner.sentence}”`;
+      meta.textContent = `현재 ${winner.votes}표 · 투표 결과에 따라 오늘의 문장이 바뀔 수 있어요.`;
+    }
+
+    function renderCandidates(entries, hasVoted) {
       document.querySelector('#entry-count').textContent = entries.length;
       entriesElement.replaceChildren();
       if (!entries.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5c2.5-.8 4.8-.4 7 1.1v12c-2.2-1.5-4.5-1.9-7-1.1v-12Zm14 0c-2.5-.8-4.8-.4-7 1.1v12c2.2-1.5 4.5-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>아직 기록이 없어요.<br>첫 번째 한 줄을 남겨보세요.';
+        empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5c2.5-.8 4.8-.4 7 1.1v12c-2.2-1.5-4.5-1.9-7-1.1v-12Zm14 0c-2.5-.8-4.8-.4-7 1.1v12c2.2-1.5 4.5-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>아직 오늘의 후보 문장이 없어요.<br>첫 문장을 함께 남겨주세요.';
         entriesElement.append(empty);
         return;
       }
       entries.forEach((entry) => {
         const article = document.createElement('article');
-        article.className = 'entry';
-        const date = document.createElement('time');
-        date.className = 'entry-date';
-        date.dateTime = entry.createdAt;
-        date.textContent = dateFormatter.format(new Date(entry.createdAt));
+        article.className = 'candidate';
+        const top = document.createElement('div');
+        top.className = 'candidate-top';
         const text = document.createElement('p');
-        text.className = 'entry-text';
+        text.className = 'candidate-text';
         text.textContent = entry.sentence;
-        article.append(date, text);
+        const count = document.createElement('span');
+        count.className = 'vote-count';
+        count.textContent = `${entry.votes}표`;
+        top.append(text, count);
+        const vote = document.createElement('button');
+        vote.type = 'button';
+        vote.className = 'vote-button';
+        vote.textContent = hasVoted ? '오늘 투표 완료' : '이 문장에 투표';
+        vote.disabled = hasVoted;
+        vote.addEventListener('click', () => castVote(entry.id));
+        article.append(top, vote);
         entriesElement.append(article);
       });
+    }
+
+    async function loadToday() {
+      try {
+        const response = await fetch(`/api/today?voterId=${encodeURIComponent(voterId)}`);
+        const data = await response.json();
+        if (!response.ok) throw new Error('오늘 기록을 불러오지 못했어요.');
+        updateWinner(data.winner);
+        renderCandidates(data.entries, data.hasVoted);
+      } catch {
+        setNotice('오늘의 문장을 불러오지 못했어요. 잠시 후 새로고침해 주세요.', 'error');
+      }
+    }
+
+    async function castVote(entryId) {
+      const voteButtons = document.querySelectorAll('.vote-button');
+      voteButtons.forEach((item) => { item.disabled = true; });
+      try {
+        const response = await fetch('/api/vote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ entryId, voterId })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          if (data.error === 'ALREADY_VOTED') {
+            setNotice('오늘은 이미 투표했어요. 한 표 고마워요!');
+            await loadToday();
+            return;
+          }
+          throw new Error('투표를 저장하지 못했어요.');
+        }
+        updateWinner(data.winner);
+        renderCandidates(data.entries, true);
+        setNotice('투표했어요! 오늘의 문장을 함께 골라주셔서 고마워요.');
+      } catch {
+        setNotice('투표를 저장하지 못했어요. 다시 시도해 주세요.', 'error');
+        voteButtons.forEach((item) => { item.disabled = false; });
+      }
     }
 
     function temporaryFeedback(sentence) {
@@ -266,29 +417,111 @@
         isTemporary = true;
       }
 
-      const entries = getEntries();
-      const createdAt = new Date().toISOString();
-      entries.unshift({ sentence, feedback, createdAt });
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
-      catch {
-        notice.className = 'notice visible error';
-        notice.textContent = '기기에 저장 공간이 부족해요. 오래된 기록을 정리한 뒤 다시 시도해주세요.';
+      let saved = false;
+      try {
+        const response = await fetch('/api/entries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sentence, feedback })
+        });
+        const data = await response.json();
+        if (response.status === 409) throw new Error('같은 문장이 오늘 후보에 이미 있어요. 다른 문장을 적어주세요.');
+        if (!response.ok) throw new Error('문장을 저장하지 못했어요. 다시 시도해 주세요.');
+        saved = true;
+        await loadToday();
+      } catch (error) {
+        apiIssue = error.message || '서버에 연결하지 못했어요.';
       }
 
-      renderEntries();
+      if (!saved) {
+        setNotice(apiIssue, 'error');
+        button.disabled = false;
+        button.querySelector('span').textContent = '한 줄 저장하고 피드백 받기';
+        return;
+      }
+
       feedbackCopy.textContent = feedback;
       feedbackCaption.textContent = isTemporary ? '임시 피드백 · 실제 AI 연결 확인이 필요해요' : '솔라 AI가 문장을 읽고 전하는 피드백이에요';
-      notice.className = 'notice visible success';
-      notice.textContent = isTemporary
-        ? `한 줄은 저장했어요. 임시 피드백입니다.${apiIssue ? ` ${apiIssue}` : ''}`
-        : '한 줄을 저장했어요. 오늘의 문장을 잘 간직해둘게요.';
+      setNotice(isTemporary
+        ? `오늘 후보로 저장했어요. 임시 피드백입니다.${apiIssue ? ` ${apiIssue}` : ''}`
+        : '오늘 후보로 저장했어요. 이제 친구들이 투표할 수 있어요.');
       textarea.value = '';
       counter.textContent = '0 / 300';
       button.disabled = false;
       button.querySelector('span').textContent = '한 줄 저장하고 피드백 받기';
     });
 
-    renderEntries();
+    studentTab.addEventListener('click', () => {
+      studentView.hidden = false;
+      adminView.hidden = true;
+      studentTab.classList.add('active');
+      adminTab.classList.remove('active');
+    });
+
+    adminTab.addEventListener('click', () => {
+      studentView.hidden = true;
+      adminView.hidden = false;
+      studentTab.classList.remove('active');
+      adminTab.classList.add('active');
+    });
+
+    async function loadHistory(token) {
+      const response = await fetch('/api/admin/history', { headers: { 'X-Admin-Token': token } });
+      const data = await response.json();
+      if (!response.ok) throw new Error('로그인이 만료됐어요. 비밀번호를 다시 입력해 주세요.');
+      adminHistory.replaceChildren();
+      if (!data.history.length) {
+        const empty = document.createElement('p');
+        empty.className = 'empty-state';
+        empty.textContent = '아직 투표가 마감된 날짜별 기록이 없어요.';
+        adminHistory.append(empty);
+      } else {
+        data.history.forEach((item) => {
+          const row = document.createElement('article');
+          row.className = 'history-row';
+          const date = document.createElement('time');
+          date.className = 'history-date';
+          date.dateTime = item.date;
+          date.textContent = displayDate(item.date);
+          const sentence = document.createElement('p');
+          sentence.className = 'history-sentence';
+          sentence.textContent = item.sentence;
+          const votes = document.createElement('span');
+          votes.className = 'history-votes';
+          votes.textContent = `${item.votes}표 · 후보 ${item.submissionCount}개`;
+          row.append(date, sentence, votes);
+          adminHistory.append(row);
+        });
+      }
+      adminHistory.hidden = false;
+      adminState.textContent = '';
+    }
+
+    adminForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      adminState.textContent = '확인하고 있어요…';
+      const password = document.querySelector('#admin-password').value;
+      try {
+        const response = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          if (data.error === 'ADMIN_PASSWORD_MISSING') throw new Error('관리자 비밀번호가 아직 설정되지 않았어요.');
+          throw new Error('비밀번호를 확인해 주세요.');
+        }
+        sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
+        await loadHistory(data.token);
+        document.querySelector('#admin-password').value = '';
+      } catch (error) {
+        adminHistory.hidden = true;
+        adminState.textContent = error.message || '기록을 불러오지 못했어요.';
+      }
+    });
+
+    loadToday();
   </script>
 </body>
 </html>

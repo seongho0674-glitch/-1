@@ -1,0 +1,5 @@
+.playwright-mcp/
+.env
+data/reading-data.json
+data/reading-data.json.tmp
+node_modules/
