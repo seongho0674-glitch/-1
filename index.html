@@ -502,8 +502,8 @@
     }
     body { background:var(--paper); color:var(--ink); }
     .brand { display:flex; align-items:center; gap:11px; }
-    .brand-name { display:flex; flex-direction:column; align-items:flex-start; font-size:16px; font-weight:750; line-height:1.15; letter-spacing:.01em; }
-    .brand-name span:last-child { color:var(--muted); font-size:14px; font-weight:600; }
+    .brand-name { display:flex; flex-direction:column; align-items:flex-start; font-size:16px; font-weight:700; line-height:1.15; letter-spacing:.01em; }
+    .brand-name span:last-child { color:inherit; font-size:inherit; font-weight:inherit; }
     .brand-mark { background:var(--green); }
     .header-note { color:var(--muted); }
     .tab-button { color:var(--green-deep); }
@@ -540,8 +540,26 @@
     @media (max-width:520px) {
       .brand { font-size:inherit; }
       .brand-name { font-size:14px; }
-      .brand-name span:last-child { font-size:12px; }
       .brand-mark { width:40px; height:40px; }
+    }
+    .brand-name,.brand-name span:last-child { font-size:16px; font-weight:700; line-height:1.15; }
+    .candidate-heading { display:flex; align-items:center; gap:10px; min-width:0; }
+    .list-heading { display:grid; grid-template-columns:1fr; gap:10px; }
+    .date-controls { display:grid; grid-template-columns:38px minmax(0,1fr) auto; align-items:center; gap:7px; width:100%; }
+    .date-step { display:grid; place-items:center; min-width:38px; min-height:38px; padding:0 9px; border:1px solid var(--green-light); border-radius:8px; background:var(--green-pale); color:var(--green-deep); font:inherit; font-size:var(--type-small); font-weight:700; cursor:pointer; }
+    .date-step:hover:not(:disabled) { background:var(--green-light); }
+    .date-step:disabled { opacity:.4; cursor:default; }
+    #previous-date { font-size:22px; }
+    .date-picker-wrap { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:var(--type-small); white-space:nowrap; }
+    .date-picker-wrap { justify-content:space-between; min-width:0; }
+    .date-picker-wrap input { flex:1; width:100%; min-width:0; max-width:180px; min-height:38px; padding:0 8px; border:1px solid var(--green-light); border-radius:8px; background:var(--card); color:var(--green-deep); font:inherit; }
+    .date-picker-wrap input:focus { outline:3px solid var(--green-mid); outline-offset:2px; }
+    .empty-state { color:var(--muted); }
+    .empty-state svg { color:var(--green-mid); }
+    @media (max-width:520px) {
+      .list-heading { align-items:stretch; }
+      .date-picker-wrap { flex:1; }
+      .date-picker-wrap input { flex:1; max-width:190px; }
     }
   </style>
 </head>
@@ -606,7 +624,14 @@
           </section>
 
           <section class="panel list-panel" aria-labelledby="list-title">
-            <div class="list-heading"><h2 id="list-title">오늘의 문장 후보</h2><span class="count" id="entry-count">0</span></div>
+            <div class="list-heading">
+              <div class="candidate-heading"><h2 id="list-title">오늘의 문장 후보</h2><span class="count" id="entry-count">0</span></div>
+              <div class="date-controls">
+                <button class="date-step" id="previous-date" type="button" aria-label="하루 전 날짜">‹</button>
+                <label class="date-picker-wrap" for="candidate-date"><span>날짜 보기</span><input id="candidate-date" type="date" aria-label="문장 후보 날짜 선택"></label>
+                <button class="date-step" id="today-date-button" type="button">오늘 날짜</button>
+              </div>
+            </div>
             <p class="vote-help">마음에 드는 문장 하나에 투표해 주세요. 브라우저당 한 표예요.</p>
             <div class="entries" id="entries">
               <div class="empty-state" id="empty-state">
@@ -617,7 +642,7 @@
           </section>
         </aside>
       </div>
-      <p class="footer-note">오늘 날짜의 문장과 투표만 보여요. 지난 날짜의 결과는 관리자 탭에서 확인할 수 있어요.</p>
+      <p class="footer-note">달력에서 날짜를 골라 지난 후보 문장도 다시 볼 수 있어요. 투표는 오늘만 할 수 있어요.</p>
       </div>
 
       <section class="recommendation-view" id="books-view" hidden>
@@ -881,13 +906,33 @@
     }
 
     const voterId = deviceId();
+    const candidateDate = document.querySelector('#candidate-date');
+    const previousDateButton = document.querySelector('#previous-date');
+    const todayDateButton = document.querySelector('#today-date-button');
     const dateFormatter = new Intl.DateTimeFormat('ko-KR', {
       timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
     });
+    function getTodayKey() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const part = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+      return `${part.year}-${part.month}-${part.day}`;
+    }
+    let selectedDate = getTodayKey();
+    candidateDate.max = selectedDate;
+    candidateDate.value = selectedDate;
+    previousDateButton.disabled = selectedDate === '0000-01-01';
     document.querySelector('#today-date').textContent = dateFormatter.format(new Date());
 
     function displayDate(dayKey) {
       return dateFormatter.format(new Date(`${dayKey}T12:00:00+09:00`));
+    }
+
+    function displayShortDate(dayKey) {
+      return new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', month: 'long', day: 'numeric'
+      }).format(new Date(`${dayKey}T12:00:00+09:00`));
     }
 
     function setNotice(message, kind = 'success') {
@@ -907,13 +952,13 @@
       meta.textContent = `현재 ${winner.votes}표 · 투표 결과에 따라 오늘의 문장이 바뀔 수 있어요.`;
     }
 
-    function renderCandidates(entries, hasVoted) {
+    function renderCandidates(entries, hasVoted, isToday) {
       document.querySelector('#entry-count').textContent = entries.length;
       entriesElement.replaceChildren();
       if (!entries.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5c2.5-.8 4.8-.4 7 1.1v12c-2.2-1.5-4.5-1.9-7-1.1v-12Zm14 0c-2.5-.8-4.8-.4-7 1.1v12c2.2-1.5 4.5-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>아직 오늘의 후보 문장이 없어요.<br>첫 문장을 함께 남겨주세요.';
+        empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5c2.5-.8 4.8-.4 7 1.1v12c-2.2-1.5-4.5-1.9-7-1.1v-12Zm14 0c-2.5-.8-4.8-.4-7 1.1v12c2.2-1.5 4.5-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>' + (isToday ? '아직 오늘의 후보 문장이 없어요.<br>첫 문장을 함께 남겨주세요.' : '이 날짜에는 저장된 후보 문장이 없어요.');
         entriesElement.append(empty);
         return;
       }
@@ -932,27 +977,55 @@
         const vote = document.createElement('button');
         vote.type = 'button';
         vote.className = 'vote-button';
-        vote.textContent = hasVoted ? '오늘 투표 완료' : '이 문장에 투표';
-        vote.disabled = hasVoted;
+        vote.textContent = !isToday ? '지난 날짜' : hasVoted ? '오늘 투표 완료' : '이 문장에 투표';
+        vote.disabled = !isToday || hasVoted;
         vote.addEventListener('click', () => castVote(entry.id));
         article.append(top, vote);
         entriesElement.append(article);
       });
     }
 
-    async function loadToday() {
+    async function loadSelectedDay() {
       try {
-        const response = await fetch(`/api/today?voterId=${encodeURIComponent(voterId)}`);
+        const response = await fetch(`/api/day?date=${encodeURIComponent(selectedDate)}&voterId=${encodeURIComponent(voterId)}`);
         const data = await response.json();
-        if (!response.ok) throw new Error('오늘 기록을 불러오지 못했어요.');
-        updateWinner(data.winner);
-        renderCandidates(data.entries, data.hasVoted);
+        if (!response.ok) throw new Error('선택한 날짜의 기록을 불러오지 못했어요.');
+        const isToday = data.isToday;
+        previousDateButton.disabled = selectedDate === '0000-01-01';
+        todayDateButton.disabled = isToday;
+        document.querySelector('#list-title').textContent = isToday ? '오늘의 문장 후보' : `${displayShortDate(data.date)} 후보 문장`;
+        document.querySelector('.vote-help').textContent = isToday
+          ? '마음에 드는 문장 하나에 투표해 주세요. 브라우저당 한 표예요.'
+          : '지난 날짜의 후보와 투표 결과를 살펴보고 있어요.';
+        if (isToday) updateWinner(data.winner);
+        renderCandidates(data.entries, data.hasVoted, isToday);
       } catch {
-        setNotice('오늘의 문장을 불러오지 못했어요. 잠시 후 새로고침해 주세요.', 'error');
+        setNotice('선택한 날짜의 문장을 불러오지 못했어요. 다시 선택해 주세요.', 'error');
       }
     }
 
+    candidateDate.addEventListener('change', () => {
+      if (!candidateDate.value) return;
+      selectedDate = candidateDate.value;
+      loadSelectedDay();
+    });
+
+    previousDateButton.addEventListener('click', () => {
+      const previous = new Date(`${selectedDate}T00:00:00Z`);
+      previous.setUTCDate(previous.getUTCDate() - 1);
+      selectedDate = previous.toISOString().slice(0, 10);
+      candidateDate.value = selectedDate;
+      loadSelectedDay();
+    });
+
+    todayDateButton.addEventListener('click', () => {
+      selectedDate = getTodayKey();
+      candidateDate.value = selectedDate;
+      loadSelectedDay();
+    });
+
     async function castVote(entryId) {
+      if (selectedDate !== getTodayKey()) return;
       const voteButtons = document.querySelectorAll('.vote-button');
       voteButtons.forEach((item) => { item.disabled = true; });
       try {
@@ -965,13 +1038,13 @@
         if (!response.ok) {
           if (data.error === 'ALREADY_VOTED') {
             setNotice('오늘은 이미 투표했어요. 한 표 고마워요!');
-            await loadToday();
+            await loadSelectedDay();
             return;
           }
           throw new Error('투표를 저장하지 못했어요.');
         }
         updateWinner(data.winner);
-        renderCandidates(data.entries, true);
+        renderCandidates(data.entries, true, true);
         setNotice('투표했어요! 오늘의 문장을 함께 골라주셔서 고마워요.');
       } catch {
         setNotice('투표를 저장하지 못했어요. 다시 시도해 주세요.', 'error');
@@ -1043,7 +1116,9 @@
         if (response.status === 409) throw new Error('같은 문장이 오늘 후보에 이미 있어요. 다른 문장을 적어주세요.');
         if (!response.ok) throw new Error('문장을 저장하지 못했어요. 다시 시도해 주세요.');
         saved = true;
-        await loadToday();
+        selectedDate = getTodayKey();
+        candidateDate.value = selectedDate;
+        await loadSelectedDay();
       } catch (error) {
         apiIssue = error.message || '서버에 연결하지 못했어요.';
       }
@@ -1152,7 +1227,7 @@
 
     renderBookFilters();
     renderBooks();
-    loadToday();
+    loadSelectedDay();
   </script>
 </body>
 </html>

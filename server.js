@@ -105,6 +105,27 @@ function isAdmin(req) {
 }
 
 async function handleApi(req, res, pathname) {
+  if (req.method === 'GET' && pathname === '/api/day') {
+    const url = new URL(req.url, 'http://localhost');
+    const dayKey = url.searchParams.get('date') || '';
+    const parsedDate = new Date(`${dayKey}T00:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dayKey) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== dayKey) {
+      return sendJson(res, 400, { error: 'INVALID_DATE' });
+    }
+    if (dayKey > localDateKey()) return sendJson(res, 400, { error: 'FUTURE_DATE' });
+    const store = readStore();
+    const day = store.days[dayKey] || { entries: [], votedDevices: [] };
+    const voterId = url.searchParams.get('voterId') || '';
+    const winner = winnerFor(day);
+    return sendJson(res, 200, {
+      date: dayKey,
+      isToday: dayKey === localDateKey(),
+      entries: day.entries.map((entry) => publicEntry(entry, day, voterId)),
+      winner: winner ? { sentence: winner.sentence, votes: winner.votes.length } : null,
+      hasVoted: day.votedDevices.includes(voterId)
+    });
+  }
+
   if (req.method === 'GET' && pathname === '/api/today') {
     const store = readStore();
     const dayKey = localDateKey();
