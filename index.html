@@ -583,6 +583,7 @@
     .book-learning-details div { padding:12px; border:1px solid var(--line); border-radius:9px; background:var(--green-pale); }
     .book-learning-details dt { margin-bottom:4px; color:var(--green-deep); font-size:var(--type-small); font-weight:700; }
     .book-learning-details dd { margin:0; color:var(--muted); font-size:var(--type-small); line-height:1.5; }
+    .reading-care-note { margin:12px 0; padding:12px 14px; border:1px solid var(--green-light); border-radius:9px; background:var(--green-pale); color:var(--green-deep); font-size:var(--type-small); line-height:1.5; }
     @media (max-width:800px) {
       .book-search { grid-column:span 8; }
       .grade-select-label { grid-column:span 4; }
@@ -690,7 +691,7 @@
         <div class="book-search-row">
           <label class="book-search" for="book-search-input"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="book-search-input" type="search" placeholder="책 제목이나 주제로 찾아보기" autocomplete="off"></label>
           <label class="grade-select-label" for="grade-filter">읽기 수준
-            <select id="grade-filter"><option value="all">모두</option><option value="3학년">3학년</option><option value="3~4학년">3·4학년</option></select>
+            <select id="grade-filter"><option value="all">모두</option><option value="3학년">3학년</option><option value="3~4학년">3·4학년</option><option value="4학년">4학년</option></select>
           </label>
         </div>
         <section class="topic-intro" id="topic-intro" aria-live="polite"></section>
@@ -699,7 +700,7 @@
           <span class="book-total" id="book-total"></span>
         </div>
         <div class="book-grid" id="book-grid"></div>
-        <p class="footer-note">첨부한 100권 목록에서 주제별로 먼저 18권을 소개해요. 책은 읽는 사람마다 다르게 다가올 수 있어요.</p>
+        <p class="footer-note">IB PYP 여섯 가지 탐구 주제로 나눈 추천 도서 100권을 살펴볼 수 있어요.</p>
       </section>
 
       <section class="admin-view" id="admin-view" hidden>
@@ -730,6 +731,7 @@
       <h2 id="dialog-title"></h2>
       <p class="dialog-byline" id="dialog-byline"></p>
       <p class="dialog-description" id="dialog-description"></p>
+      <p class="reading-care-note" id="reading-care-note" hidden></p>
       <p class="dialog-question" id="dialog-question"></p>
       <dl class="book-learning-details" id="book-learning-details"></dl>
       <button class="want-button" id="want-button" type="button">읽고 싶어요</button>
@@ -764,7 +766,7 @@
     const gradeFilter = document.querySelector('#grade-filter');
     const topicIntro = document.querySelector('#topic-intro');
 
-    const books = [
+    const featuredBooks = [
       {
         title:'틀려도 괜찮아', author:'마키타 신지 글 · 하세가와 토모코 그림', publisher:'토토북', format:'그림책', grade:'3학년', mark:'틀',
         category:'우리는 누구인가', tags:['배움','용기'],
@@ -892,6 +894,7 @@
         question:'우리가 버린 플라스틱은 바다 생물에게 어떤 영향을 줄까요?', concept:'원인 · 해양 쓰레기, 생태계, 소비', learner:'사고하는 사람', subjects:'과학'
       }
     ];
+    let books = featuredBooks;
     const bookCategories = [
       '전체', '우리는 누구인가', '우리가 속한 공간과 시간', '우리 자신을 표현하는 방법',
       '세계가 돌아가는 방식', '우리 자신을 조직하는 방법', '우리 모두의 지구'
@@ -943,7 +946,7 @@
       const shownBooks = books.filter((book) => {
         const matchesCategory = selectedCategory === '전체' || book.category === selectedCategory;
         const matchesGrade = selectedGrade === 'all' || book.grade === selectedGrade;
-        const searchable = [book.title, book.author, book.publisher, book.category, book.blurb, book.question, ...book.tags].join(' ').toLocaleLowerCase();
+        const searchable = [book.title, book.author, book.publisher, book.category, book.format, book.grade, book.blurb, book.question, book.concept, book.learner, book.subjects, ...book.tags].join(' ').toLocaleLowerCase();
         return matchesCategory && matchesGrade && (!query || searchable.includes(query));
       });
       document.querySelector('#book-total').textContent = `${shownBooks.length}권`;
@@ -1017,6 +1020,9 @@
       document.querySelector('#dialog-title').textContent = book.title;
       document.querySelector('#dialog-byline').textContent = `${book.author} · ${book.publisher}`;
       document.querySelector('#dialog-description').textContent = book.description;
+      const careNote = document.querySelector('#reading-care-note');
+      careNote.hidden = !book.careNote;
+      careNote.textContent = book.careNote || '';
       document.querySelector('#dialog-question').textContent = `탐구 질문 · ${book.question}`;
       const tags = document.querySelector('#dialog-tags');
       tags.replaceChildren();
@@ -1404,7 +1410,28 @@
     });
 
     renderBookFilters();
-    renderBooks();
+    document.querySelector('#book-total').textContent = '100권 불러오는 중';
+    const loadingMessage = document.createElement('p');
+    loadingMessage.className = 'no-books';
+    loadingMessage.textContent = '추천 책 100권을 준비하고 있어요…';
+    bookGrid.replaceChildren(loadingMessage);
+    fetch('/books.json')
+      .then((response) => {
+        if (!response.ok) throw new Error('BOOK_LIST_UNAVAILABLE');
+        return response.json();
+      })
+      .then((allBooks) => {
+        if (!Array.isArray(allBooks) || allBooks.length !== 100) throw new Error('BOOK_LIST_INCOMPLETE');
+        books = allBooks;
+        renderBooks();
+      })
+      .catch(() => {
+        renderBooks();
+        const fallback = document.createElement('p');
+        fallback.className = 'no-books';
+        fallback.textContent = '전체 목록을 불러오지 못해 일부 추천 도서만 보여요. 새로고침해 주세요.';
+        bookGrid.prepend(fallback);
+      });
     loadSelectedDay();
   </script>
 </body>
