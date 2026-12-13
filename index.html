@@ -601,7 +601,10 @@
     .journal-inline-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
     .journal-inline-heading h3 { margin:0; color:var(--green-deep); font-size:var(--type-body); }
     #journal-selected-date { color:var(--muted); font-size:var(--type-small); white-space:nowrap; }
+    .journal-writing-help { margin:0; color:var(--muted); font-size:var(--type-small); line-height:1.6; }
     .journal-history-panel { grid-column:1 / -1; overflow:hidden; }
+    .journal-save-button { width:100%; min-height:46px; border:1px solid var(--green-light); border-radius:9px; background:var(--green); color:#fff; font:inherit; font-size:var(--type-small); font-weight:700; cursor:pointer; }
+    .journal-save-button:hover { background:var(--green-dark); }
     .journal-list { max-height:660px; overflow:auto; }
     .journal-empty { padding:22px; color:var(--muted); text-align:center; font-size:var(--type-small); }
     .journal-entry-card { padding:17px 20px; border-bottom:1px solid var(--line); }
@@ -662,16 +665,6 @@
               <textarea id="sentence" maxlength="300" aria-label="오늘의 독서 한 줄" placeholder="예: 작은 친절은 멀리까지 여행한다." required></textarea>
               <span class="counter" id="counter">0 / 300</span>
             </div>
-            <div class="journal-inline">
-              <div class="journal-inline-heading">
-                <h3>이 문장을 읽고 든 생각</h3>
-                <span id="journal-selected-date"></span>
-              </div>
-              <textarea id="reflection-input" maxlength="1200" placeholder="왜 이 문장이 마음에 들었나요? 어떤 생각이나 느낌이 들었나요?" aria-label="나의 성찰일기"></textarea>
-              <button class="journal-open-button" id="journal-save-button" type="button">성찰일기만 저장</button>
-              <p class="journal-private-note">성찰일기는 이 브라우저에만 저장돼요. 문장 후보 저장과 함께 성찰일기도 기록됩니다.</p>
-              <p class="journal-message" id="journal-message" role="status" aria-live="polite"></p>
-            </div>
             <button class="save-button" id="save-button" type="submit">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h12l2.5 2.6v12.4H4.5v-15H5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 4.8v5h7v-5M8 19v-6h8v6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
               <span>한 줄 저장하고 피드백 받기</span>
@@ -712,6 +705,18 @@
       </div>
       <section class="panel journal-history-panel" aria-labelledby="journal-history-title">
         <div class="list-heading"><h2 id="journal-history-title">나의 성찰 기록</h2><span class="count" id="journal-count">0</span></div>
+        <div class="journal-inline">
+          <div class="journal-inline-heading">
+            <h3>오늘 마음에 남은 문장과 생각</h3>
+            <span id="journal-selected-date"></span>
+          </div>
+          <p class="journal-writing-help">위에서 적은 문장이 자동으로 담겨요. 아래 칸에 읽고 든 생각을 적어보세요.</p>
+          <label class="journal-writing-help" for="reflection-input">나의 성찰일기</label>
+          <textarea id="reflection-input" maxlength="1200" placeholder="왜 이 문장이 마음에 들었나요? 어떤 생각이나 느낌이 들었나요?" aria-label="나의 성찰일기"></textarea>
+          <button class="journal-save-button" id="journal-save-button" type="button">성찰일기 저장하기</button>
+          <p class="journal-private-note">성찰일기는 이 브라우저에만 저장돼요. 한 줄 저장을 누르면 성찰일기도 함께 기록됩니다.</p>
+          <p class="journal-message" id="journal-message" role="status" aria-live="polite"></p>
+        </div>
         <div class="journal-list" id="journal-list"></div>
       </section>
       <p class="footer-note">달력에서 날짜를 골라 지난 후보 문장도 다시 볼 수 있어요. 투표는 오늘만 할 수 있어요.</p>
