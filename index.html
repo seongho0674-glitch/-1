@@ -190,6 +190,127 @@
     }
     @media (max-width:430px) { .book-grid { grid-template-columns:1fr; } .book-cover { min-height:145px; } }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+    /* 초등 3학년이 편하게 읽고 누를 수 있는 밝고 또렷한 화면 */
+    :root {
+      --paper: #f3f8ff;
+      --card: #ffffff;
+      --ink: #26364b;
+      --muted: #5b687a;
+      --line: #dce6f1;
+      --green: #287a63;
+      --green-dark: #1f624f;
+      --gold: #f0b83f;
+      --soft-green: #eaf7ef;
+      --shadow: 0 12px 30px rgba(48, 82, 117, .10);
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 7%, rgba(255, 218, 155, .28), transparent 24rem),
+        radial-gradient(ellipse at 96% 24%, rgba(196, 229, 255, .42), transparent 27rem),
+        var(--paper);
+      color:var(--ink);
+      font-size:18px;
+      line-height:1.65;
+    }
+    button, input, textarea { font-size:inherit; }
+    :focus-visible { outline:3px solid #f0a928; outline-offset:3px; }
+    .page { max-width:1120px; }
+    header { border-bottom:2px solid #dce6f1; padding-bottom:18px; }
+    .brand { font-size:20px; }
+    .brand-mark { width:48px; height:48px; border-radius:16px; background:#287a63; box-shadow:0 4px 0 #1f624f; }
+    .header-note { color:#52637a; font-size:15px; }
+    .header-actions { gap:8px; }
+    .tab-button { min-height:48px; padding:0 17px; border:2px solid #d7e3ee; border-radius:15px; background:#fff; color:#33465e; font-size:16px; font-weight:750; transition:transform .15s, background .15s, border-color .15s; }
+    .tab-button:hover { transform:translateY(-2px); border-color:#9bb9d3; }
+    .tab-button.active { border-color:#287a63; background:#287a63; color:#fff; box-shadow:0 4px 0 #1f624f; }
+    main { padding-top:38px; }
+    .intro { margin-bottom:32px; }
+    .eyebrow { padding:5px 13px; border-radius:999px; background:#e8f4ff; color:#275d83; font-size:15px; }
+    h1 { color:#26364b; font-family:"Arial Rounded MT Bold", "Trebuchet MS", "Malgun Gothic", system-ui, sans-serif; font-size:clamp(38px, 5.3vw, 58px); font-weight:850; letter-spacing:-.055em; }
+    .intro p { color:#53647a; font-size:18px; }
+    .panel { border:2px solid #e0e9f2; border-radius:23px; box-shadow:0 8px 0 rgba(203,218,232,.42), 0 14px 28px rgba(48,82,117,.06); }
+    .winner-panel { border:2px solid #f2d992; border-radius:23px; background:#fff8df; box-shadow:0 7px 0 rgba(228,193,107,.22); }
+    .winner-kicker { color:#825d10; font-size:15px; }
+    .winner-text { font-family:"Arial Rounded MT Bold", "Trebuchet MS", "Malgun Gothic", system-ui, sans-serif; font-weight:750; color:#493b22; }
+    .winner-meta { color:#665b43; font-size:15px; }
+    .write-panel { padding:clamp(23px, 4vw, 36px); }
+    .section-label h2,.list-heading h2 { font-size:21px; color:#2d4057; }
+    .date-chip { color:#586a7e; font-size:15px; }
+    .prompt { color:#53647a; font-size:17px; }
+    textarea { min-height:185px; border:2px solid #d8e3ed; border-radius:17px; background:#fbfdff; color:#27384d; font-family:"Malgun Gothic", system-ui, sans-serif; font-size:22px; }
+    textarea::placeholder { color:#78889a; }
+    textarea:focus { border-color:#4d9b83; box-shadow:0 0 0 4px rgba(40,122,99,.13); }
+    .save-button { min-height:62px; border-radius:16px; background:#287a63; box-shadow:0 5px 0 #1f624f; font-size:19px; }
+    .save-button:hover { background:#236b57; }
+    .save-button:active { transform:translateY(3px); box-shadow:0 2px 0 #1f624f; }
+    .hint { color:#52637a; font-size:15px; }
+    .feedback-panel { border:2px solid #cfe9d5; border-radius:22px; background:#edfaef; }
+    .feedback-heading h2 { color:#315b3d; font-size:19px; }
+    .feedback-copy { color:#35523a; font-family:"Malgun Gothic", system-ui, sans-serif; font-size:19px; }
+    .feedback-caption { color:#536b56; font-size:14px; }
+    .list-heading { border-bottom:2px solid #e8edf2; }
+    .vote-help { color:#52637a; font-size:15px; }
+    .candidate { padding:19px 21px; }
+    .candidate-text { color:#2e4056; font-size:19px; }
+    .vote-count { background:#fff1c8; color:#694c10; font-size:14px; }
+    .vote-button,.book-detail-button { min-height:46px; border:2px solid #b9d8c4; border-radius:13px; background:#edf8ef; color:#245a3d; font-size:16px; font-weight:750; }
+    .vote-button:hover:not(:disabled),.book-detail-button:hover { background:#dff1e4; }
+    .filter-chip { min-height:46px; border:2px solid #d9e4ef; background:#fff; color:#33465e; font-size:15px; }
+    .filter-chip.active { border-color:#287a63; background:#287a63; }
+    .book-card { border:2px solid #e0e9f2; border-radius:21px; box-shadow:0 6px 0 rgba(203,218,232,.45); }
+    .book-card:hover { transform:translateY(-4px); box-shadow:0 9px 0 rgba(203,218,232,.35), var(--shadow); }
+    .book-cover { min-height:170px; }
+    .cover-mark { width:64px; height:64px; border-radius:20px 20px 20px 7px; font-size:28px; }
+    .book-info { padding:19px; }
+    .book-tag { background:#edf3fa; color:#3c536b; font-size:12px; }
+    .book-title { color:#283b52; font-size:21px; }
+    .book-byline { color:#5c6b7c; font-size:15px; }
+    .book-blurb { color:#46586d; font-size:16px; }
+    .book-detail-button { min-height:47px; }
+    .reading-tip { border:2px solid #d6e9f5; border-radius:17px; background:#edf8ff; color:#35566d; font-size:16px; }
+    .admin-panel { border-radius:23px; }
+    .admin-panel h2 { font-size:25px; }
+    .admin-subtitle { color:#53647a; font-size:16px; }
+    .admin-form input { min-height:54px; border:2px solid #d8e3ed; border-radius:14px; font-size:17px; }
+    .admin-form button { min-height:54px; border-radius:14px; font-size:17px; }
+    .history-date,.history-votes { color:#53647a; font-size:15px; }
+    .history-sentence { color:#2e4056; font-size:19px; }
+    .footer-note { color:#596a7d; font-size:14px; }
+    .book-dialog { border:2px solid #dce6f1; border-radius:24px; }
+    .dialog-content h2 { color:#283b52; font-family:"Arial Rounded MT Bold", "Trebuchet MS", "Malgun Gothic", system-ui, sans-serif; }
+    .dialog-description { color:#46586d; font-size:17px; }
+    .dialog-question { border-left-width:5px; border-radius:0 12px 12px 0; color:#59491f; font-size:16px; }
+    .want-button { min-height:54px; border-radius:15px; background:#287a63; box-shadow:0 4px 0 #1f624f; font-size:18px; }
+    .want-button.saved { background:#e6f3e8; color:#245a3d; box-shadow:none; }
+    @media (max-width:760px) {
+      .page { width:min(100% - 24px, 560px); }
+      header { gap:8px; }
+      .brand { gap:8px; font-size:17px; }
+      .brand-mark { width:42px; height:42px; }
+      .header-actions { gap:5px; }
+      .tab-button { min-height:44px; padding:0 10px; border-radius:13px; font-size:14px; }
+      main { padding-top:29px; }
+      .intro p { font-size:16px; }
+      .section-label h2 { font-size:18px; }
+      textarea { min-height:166px; font-size:20px; }
+      .save-button { min-height:58px; font-size:17px; }
+      .candidate-text { font-size:18px; }
+      .book-cover { min-height:140px; }
+      .book-info { padding:15px; }
+      .book-title { font-size:19px; }
+      .book-blurb { font-size:15px; }
+    }
+    @media (max-width:430px) {
+      .page { width:min(100% - 18px, 560px); }
+      .brand { font-size:0; }
+      .brand-mark { width:39px; height:39px; }
+      .tab-button { min-height:42px; padding:0 8px; font-size:13px; }
+      h1 { font-size:38px; }
+      .winner-panel { padding:19px; }
+      .winner-text { font-size:22px; }
+      .write-panel { padding:18px; }
+    }
   </style>
 </head>
 <body>
