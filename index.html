@@ -353,9 +353,9 @@
     .tab-button:hover { transform:none; border-color:var(--green-mid); background:var(--green-pale); }
     .tab-button.active { border-color:var(--green); background:var(--green); color:#fff; box-shadow:none; }
     main { padding-top:36px; align-items:start; }
-    #student-view,.recommendation-view,.journal-view,.admin-view { grid-column:1 / -1; min-width:0; }
+    #student-view,.recommendation-view,.admin-view { grid-column:1 / -1; min-width:0; }
     #student-view { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--grid-gap); }
-    #student-view[hidden],.recommendation-view[hidden],.journal-view[hidden],.admin-view[hidden] { display:none; }
+    #student-view[hidden],.recommendation-view[hidden],.admin-view[hidden] { display:none; }
     .intro { grid-column:3 / span 8; width:100%; max-width:none; margin:0 0 10px; }
     .eyebrow { padding:0; border-radius:0; background:transparent; color:var(--green); font-size:var(--type-small); font-weight:700; }
     .eyebrow::before,.eyebrow::after { background:var(--green-light); }
@@ -482,7 +482,7 @@
       .history-votes { grid-column:2; grid-row:2; }
       .footer-note { grid-column:1 / -1; }
     }
-    #student-view[hidden],.recommendation-view[hidden],.journal-view[hidden],.admin-view[hidden] { display:none !important; }
+    #student-view[hidden],.recommendation-view[hidden],.admin-view[hidden] { display:none !important; }
     /* 남색 단색 계열과 두 줄 브랜드 */
     :root {
       --paper:#f4f6fa;
@@ -597,41 +597,27 @@
       .topic-question { grid-column:1; grid-row:auto; max-width:none; }
       .book-learning-details { grid-template-columns:1fr; }
     }
-    .journal-view { display:grid; width:100%; max-width:none; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--grid-gap); }
-    .journal-intro { grid-column:3 / span 8; }
-    .journal-workspace { grid-column:1 / -1; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--grid-gap); align-items:start; }
-    .journal-form-panel { grid-column:span 7; padding:26px; }
-    .journal-history-panel { grid-column:span 5; overflow:hidden; }
-    .journal-field { display:grid; gap:8px; margin:18px 0; }
-    .journal-field label { color:var(--ink); font-size:var(--type-body); font-weight:700; }
-    .journal-field textarea { min-height:112px; padding:15px; resize:vertical; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink); font:inherit; line-height:1.6; }
-    .journal-field textarea::placeholder { color:var(--muted); }
-    .journal-field textarea:focus { outline:3px solid rgba(52,75,114,.16); border-color:var(--green-mid); }
-    #reflection-input { min-height:165px; }
-    .journal-date-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 8px; }
-    .journal-date-row label { color:var(--muted); font-size:var(--type-small); }
-    .journal-date-row input { min-height:42px; padding:0 10px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--green-deep); font:inherit; font-size:var(--type-small); }
-    .journal-private-note { margin:13px 0 0; color:var(--muted); font-size:var(--type-small); }
-    .journal-message { min-height:24px; margin:10px 0 0; color:var(--green-deep); font-size:var(--type-small); }
-    .journal-message.error { color:#8b3e42; }
+    .journal-inline { display:grid; gap:9px; margin:18px 0 0; padding:16px; border:1px solid var(--green-light); border-radius:11px; background:var(--green-pale); }
+    .journal-inline-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .journal-inline-heading h3 { margin:0; color:var(--green-deep); font-size:var(--type-body); }
+    #journal-selected-date { color:var(--muted); font-size:var(--type-small); white-space:nowrap; }
+    .journal-history-panel { grid-column:1 / -1; overflow:hidden; }
     .journal-list { max-height:660px; overflow:auto; }
-    .journal-empty { padding:26px 20px; color:var(--muted); text-align:center; font-size:var(--type-small); }
+    .journal-empty { padding:22px; color:var(--muted); text-align:center; font-size:var(--type-small); }
     .journal-entry-card { padding:17px 20px; border-bottom:1px solid var(--line); }
     .journal-entry-card:last-child { border-bottom:0; }
     .journal-entry-date { display:block; margin-bottom:8px; color:var(--muted); font-size:var(--type-small); }
-    .journal-entry-quote { margin:0; color:var(--ink); font-size:var(--type-body); font-weight:700; line-height:1.6; }
     .journal-entry-reflection { margin:8px 0 12px; color:var(--muted); font-size:var(--type-small); line-height:1.65; white-space:pre-wrap; }
+    #reflection-input { min-height:115px; padding:12px; resize:vertical; border:1px solid var(--green-light); border-radius:9px; background:var(--card); color:var(--ink); font:inherit; line-height:1.6; }
+    #reflection-input::placeholder { color:var(--muted); }
+    #reflection-input:focus { outline:3px solid rgba(52,75,114,.16); border-color:var(--green-mid); }
+    .journal-private-note { margin:0; color:var(--muted); font-size:var(--type-small); }
+    .journal-message { min-height:0; margin:0; color:var(--green-deep); font-size:var(--type-small); }
+    .journal-message.error { color:#8b3e42; }
     .journal-open-button { min-height:40px; padding:0 11px; border:1px solid var(--green-light); border-radius:8px; background:var(--green-pale); color:var(--green-deep); font:inherit; font-size:var(--type-small); font-weight:700; cursor:pointer; }
     .journal-open-button:hover { background:var(--green-light); }
-    @media (max-width:800px) {
-      .journal-intro { grid-column:2 / span 10; }
-      .journal-form-panel,.journal-history-panel { grid-column:1 / -1; }
-    }
     @media (max-width:520px) {
-      .journal-intro { grid-column:1 / -1; }
-      .journal-form-panel { padding:18px; }
-      .journal-date-row { align-items:flex-start; flex-direction:column; }
-      .journal-date-row input { width:100%; }
+      .journal-inline-heading { align-items:flex-start; flex-direction:column; }
     }
   </style>
 </head>
@@ -646,7 +632,6 @@
         <span class="header-note">오늘 만난 문장을 천천히 모아요</span>
         <button class="tab-button" id="books-tab" type="button">책 추천</button>
         <button class="tab-button active" id="student-tab" type="button">오늘</button>
-        <button class="tab-button" id="journal-tab" type="button">성찰일기</button>
         <button class="tab-button" id="admin-tab" type="button">관리자</button>
       </div>
     </header>
@@ -671,11 +656,21 @@
             <h2 id="write-title">마음에 든 문장을 적어주세요</h2>
             <span class="date-chip" id="today-date"></span>
           </div>
-          <p class="prompt">책에서 발견한 문장이나, 그 문장을 읽고 떠오른 생각도 좋아요.</p>
+          <p class="prompt">마음에 든 문장을 한 번 적고, 원하면 아래에 나의 생각도 덧붙여요.</p>
           <form id="entry-form">
             <div class="input-wrap">
               <textarea id="sentence" maxlength="300" aria-label="오늘의 독서 한 줄" placeholder="예: 작은 친절은 멀리까지 여행한다." required></textarea>
               <span class="counter" id="counter">0 / 300</span>
+            </div>
+            <div class="journal-inline">
+              <div class="journal-inline-heading">
+                <h3>이 문장을 읽고 든 생각</h3>
+                <span id="journal-selected-date"></span>
+              </div>
+              <textarea id="reflection-input" maxlength="1200" placeholder="왜 이 문장이 마음에 들었나요? 어떤 생각이나 느낌이 들었나요?" aria-label="나의 성찰일기"></textarea>
+              <button class="journal-open-button" id="journal-save-button" type="button">성찰일기만 저장</button>
+              <p class="journal-private-note">성찰일기는 이 브라우저에만 저장돼요. 문장 후보 저장과 함께 성찰일기도 기록됩니다.</p>
+              <p class="journal-message" id="journal-message" role="status" aria-live="polite"></p>
             </div>
             <button class="save-button" id="save-button" type="submit">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h12l2.5 2.6v12.4H4.5v-15H5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 4.8v5h7v-5M8 19v-6h8v6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
@@ -715,42 +710,12 @@
           </section>
         </aside>
       </div>
+      <section class="panel journal-history-panel" aria-labelledby="journal-history-title">
+        <div class="list-heading"><h2 id="journal-history-title">나의 성찰 기록</h2><span class="count" id="journal-count">0</span></div>
+        <div class="journal-list" id="journal-list"></div>
+      </section>
       <p class="footer-note">달력에서 날짜를 골라 지난 후보 문장도 다시 볼 수 있어요. 투표는 오늘만 할 수 있어요.</p>
       </div>
-
-      <section class="journal-view" id="journal-view" hidden>
-        <div class="intro journal-intro">
-          <div class="eyebrow">나를 돌아보는 시간</div>
-          <h1>마음에 남은 문장,<br>내 생각을 적어요</h1>
-          <p>문장을 고른 까닭과 그때의 마음을 천천히 적어보세요.</p>
-        </div>
-        <div class="journal-workspace">
-          <section class="panel journal-form-panel" aria-labelledby="journal-form-title">
-            <div class="section-label"><h2 id="journal-form-title">오늘의 성찰일기</h2></div>
-            <form id="journal-form">
-              <div class="journal-date-row">
-                <label for="journal-date">기록 날짜</label>
-                <input id="journal-date" type="date" required aria-label="성찰일기 날짜">
-              </div>
-              <div class="journal-field">
-                <label for="journal-quote">마음에 든 문장</label>
-                <textarea id="journal-quote" maxlength="300" placeholder="책에서 오래 간직하고 싶은 문장을 적어보세요." required></textarea>
-              </div>
-              <div class="journal-field">
-                <label for="reflection-input">나의 성찰일기</label>
-                <textarea id="reflection-input" maxlength="1200" placeholder="이 문장이 왜 마음에 들었나요? 읽고 어떤 생각이나 느낌이 들었나요?" required></textarea>
-              </div>
-              <button class="save-button" id="journal-save-button" type="submit">성찰일기 저장하기</button>
-              <p class="journal-private-note">이 기록은 지금 사용하는 브라우저에만 저장돼요.</p>
-              <p class="journal-message" id="journal-message" role="status" aria-live="polite"></p>
-            </form>
-          </section>
-          <section class="panel journal-history-panel" aria-labelledby="journal-history-title">
-            <div class="list-heading"><h2 id="journal-history-title">나의 성찰 기록</h2><span class="count" id="journal-count">0</span></div>
-            <div class="journal-list" id="journal-list"></div>
-          </section>
-        </div>
-      </section>
 
       <section class="recommendation-view" id="books-view" hidden>
         <div class="intro recommendation-intro">
@@ -818,14 +783,13 @@
     const counter = document.querySelector('#counter');
     const button = document.querySelector('#save-button');
     const notice = document.querySelector('#notice');
+    const sentenceInput = document.querySelector('#sentence');
     const feedbackCopy = document.querySelector('#feedback-copy');
     const feedbackCaption = document.querySelector('#feedback-caption');
     const entriesElement = document.querySelector('#entries');
     const studentView = document.querySelector('#student-view');
-    const journalView = document.querySelector('#journal-view');
     const adminView = document.querySelector('#admin-view');
     const studentTab = document.querySelector('#student-tab');
-    const journalTab = document.querySelector('#journal-tab');
     const adminTab = document.querySelector('#admin-tab');
     const booksTab = document.querySelector('#books-tab');
     const booksView = document.querySelector('#books-view');
@@ -839,9 +803,6 @@
     const bookSearchInput = document.querySelector('#book-search-input');
     const gradeFilter = document.querySelector('#grade-filter');
     const topicIntro = document.querySelector('#topic-intro');
-    const journalForm = document.querySelector('#journal-form');
-    const journalDateInput = document.querySelector('#journal-date');
-    const journalQuoteInput = document.querySelector('#journal-quote');
     const reflectionInput = document.querySelector('#reflection-input');
     const journalMessage = document.querySelector('#journal-message');
     const journalList = document.querySelector('#journal-list');
@@ -1215,15 +1176,40 @@
     }
 
     function syncJournalFormToDate() {
-      const date = journalDateInput.value;
+      const date = selectedDate;
       const entry = getJournalEntries().find((item) => item.date === date);
-      journalQuoteInput.value = entry?.quote || '';
+      sentenceInput.value = entry?.quote || '';
+      counter.textContent = `${sentenceInput.value.length} / 300`;
       reflectionInput.value = entry?.reflection || '';
-      journalSaveButton.textContent = entry ? '이 날짜 일기 수정하기' : '성찰일기 저장하기';
-      document.querySelector('#journal-form-title').textContent = date === getTodayKey()
-        ? '오늘의 성찰일기'
-        : `${displayShortDate(date)} 성찰일기`;
+      journalSaveButton.textContent = entry ? '이 날짜 일기 수정하기' : '성찰일기만 저장';
+      document.querySelector('#journal-selected-date').textContent = displayDate(date);
       showJournalMessage(entry ? '이미 쓴 일기예요. 내용을 고치고 저장할 수 있어요.' : '');
+    }
+
+    function saveJournalEntry(date, quote, reflection, showMessage = true) {
+      if (!date || date > getTodayKey()) {
+        if (showMessage) showJournalMessage('오늘이나 지난 날짜를 골라주세요.', true);
+        return false;
+      }
+      if (!quote || !reflection) {
+        if (showMessage) showJournalMessage('마음에 든 문장과 성찰 내용을 모두 적어주세요.', true);
+        return false;
+      }
+      const entries = getJournalEntries();
+      const existingIndex = entries.findIndex((entry) => entry.date === date);
+      const nextEntry = { date, quote, reflection, updatedAt: new Date().toISOString() };
+      if (existingIndex >= 0) entries[existingIndex] = nextEntry;
+      else entries.push(nextEntry);
+      try {
+        localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(entries));
+      } catch {
+        if (showMessage) showJournalMessage('기기에 저장할 공간이 부족해요. 일부 기록을 정리한 뒤 다시 시도해 주세요.', true);
+        return false;
+      }
+      renderJournalEntries();
+      journalSaveButton.textContent = '이 날짜 일기 수정하기';
+      if (showMessage) showJournalMessage(existingIndex >= 0 ? '일기를 수정해 저장했어요.' : '성찰일기를 저장했어요.');
+      return true;
     }
 
     function renderJournalEntries() {
@@ -1244,57 +1230,31 @@
         date.className = 'journal-entry-date';
         date.dateTime = entry.date;
         date.textContent = displayDate(entry.date);
-        const quote = document.createElement('p');
-        quote.className = 'journal-entry-quote';
-        quote.textContent = `“${entry.quote}”`;
         const reflection = document.createElement('p');
         reflection.className = 'journal-entry-reflection';
         reflection.textContent = entry.reflection;
         const openButton = document.createElement('button');
         openButton.type = 'button';
         openButton.className = 'journal-open-button';
-        openButton.textContent = '다시 읽고 고치기';
+        openButton.textContent = '문장과 일기 다시 열기';
         openButton.addEventListener('click', () => {
-          journalDateInput.value = entry.date;
+          selectedDate = entry.date;
+          candidateDate.value = entry.date;
+          loadSelectedDay();
           syncJournalFormToDate();
-          journalQuoteInput.focus();
+          sentenceInput.focus();
         });
-        article.append(date, quote, reflection, openButton);
+        article.append(date, reflection, openButton);
         journalList.append(article);
       });
     }
 
-    journalDateInput.max = getTodayKey();
-    journalDateInput.value = getTodayKey();
-    journalDateInput.addEventListener('change', syncJournalFormToDate);
-    journalForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const date = journalDateInput.value;
-      const quote = journalQuoteInput.value.trim();
-      const reflection = reflectionInput.value.trim();
-      if (!date || date > getTodayKey()) {
-        showJournalMessage('오늘이나 지난 날짜를 골라주세요.', true);
-        return;
-      }
-      if (!quote || !reflection) {
-        showJournalMessage('마음에 든 문장과 성찰일기를 모두 적어주세요.', true);
-        return;
-      }
-      const entries = getJournalEntries();
-      const existingIndex = entries.findIndex((entry) => entry.date === date);
-      const nextEntry = { date, quote, reflection, updatedAt: new Date().toISOString() };
-      if (existingIndex >= 0) entries[existingIndex] = nextEntry;
-      else entries.push(nextEntry);
-      try {
-        localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(entries));
-      } catch {
-        showJournalMessage('기기에 저장할 공간이 부족해요. 일부 기록을 정리한 뒤 다시 시도해 주세요.', true);
-        return;
-      }
-      renderJournalEntries();
-      journalSaveButton.textContent = '이 날짜 일기 수정하기';
-      showJournalMessage(existingIndex >= 0 ? '일기를 수정해 저장했어요.' : '성찰일기를 저장했어요. 오늘의 마음을 잘 기록했어요.');
-    });
+    journalSaveButton.addEventListener('click', () => saveJournalEntry(
+      selectedDate,
+      sentenceInput.value.trim(),
+      reflectionInput.value.trim()
+    ));
+    syncJournalFormToDate();
     renderJournalEntries();
 
     function setNotice(message, kind = 'success') {
@@ -1370,6 +1330,7 @@
       if (!candidateDate.value) return;
       selectedDate = candidateDate.value;
       loadSelectedDay();
+      syncJournalFormToDate();
     });
 
     previousDateButton.addEventListener('click', () => {
@@ -1378,12 +1339,14 @@
       selectedDate = previous.toISOString().slice(0, 10);
       candidateDate.value = selectedDate;
       loadSelectedDay();
+      syncJournalFormToDate();
     });
 
     todayDateButton.addEventListener('click', () => {
       selectedDate = getTodayKey();
       candidateDate.value = selectedDate;
       loadSelectedDay();
+      syncJournalFormToDate();
     });
 
     async function castVote(entryId) {
@@ -1434,6 +1397,10 @@
         notice.className = 'notice visible error';
         notice.textContent = '한 줄을 먼저 적어주세요.';
         textarea.focus();
+        return;
+      }
+      if (selectedDate !== getTodayKey()) {
+        setNotice('지난 날짜에는 성찰일기만 저장할 수 있어요. 후보 문장 등록은 날짜를 오늘로 바꿔주세요.', 'error');
         return;
       }
 
@@ -1492,48 +1459,44 @@
         return;
       }
 
+      const reflection = reflectionInput.value.trim();
+      const savedJournal = reflection
+        ? saveJournalEntry(selectedDate, sentence, reflection, false)
+        : false;
+      if (reflection && !savedJournal) {
+        showJournalMessage('한 줄 후보는 저장했지만 성찰일기는 저장하지 못했어요. 날짜와 내용을 확인하고 성찰일기만 따로 저장해 주세요.', true);
+      }
+
       feedbackCopy.textContent = feedback;
       feedbackCaption.textContent = isTemporary ? '임시 피드백 · 실제 AI 연결 확인이 필요해요' : '솔라 AI가 문장을 읽고 전하는 피드백이에요';
       setNotice(isTemporary
-        ? `오늘 후보로 저장했어요. 임시 피드백입니다.${apiIssue ? ` ${apiIssue}` : ''}`
-        : '오늘 후보로 저장했어요. 이제 친구들이 투표할 수 있어요.');
+        ? `오늘 후보로 저장했어요.${savedJournal ? ' 성찰일기도 함께 저장했어요.' : ''} 임시 피드백입니다.${apiIssue ? ` ${apiIssue}` : ''}`
+        : `오늘 후보로 저장했어요.${savedJournal ? ' 성찰일기도 함께 저장했어요.' : ' 이제 친구들이 투표할 수 있어요.'}`);
       textarea.value = '';
       counter.textContent = '0 / 300';
+      if (savedJournal) {
+        reflectionInput.value = '';
+        journalSaveButton.textContent = '성찰일기만 저장';
+        showJournalMessage('성찰일기를 함께 저장했어요.');
+      }
       button.disabled = false;
       button.querySelector('span').textContent = '한 줄 저장하고 피드백 받기';
     });
 
     studentTab.addEventListener('click', () => {
       studentView.hidden = false;
-      journalView.hidden = true;
       adminView.hidden = true;
       booksView.hidden = true;
       studentTab.classList.add('active');
-      journalTab.classList.remove('active');
       adminTab.classList.remove('active');
       booksTab.classList.remove('active');
-    });
-
-    journalTab.addEventListener('click', () => {
-      studentView.hidden = true;
-      journalView.hidden = false;
-      adminView.hidden = true;
-      booksView.hidden = true;
-      studentTab.classList.remove('active');
-      journalTab.classList.add('active');
-      adminTab.classList.remove('active');
-      booksTab.classList.remove('active');
-      syncJournalFormToDate();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     booksTab.addEventListener('click', () => {
       studentView.hidden = true;
-      journalView.hidden = true;
       adminView.hidden = true;
       booksView.hidden = false;
       studentTab.classList.remove('active');
-      journalTab.classList.remove('active');
       adminTab.classList.remove('active');
       booksTab.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1541,11 +1504,9 @@
 
     adminTab.addEventListener('click', () => {
       studentView.hidden = true;
-      journalView.hidden = true;
       adminView.hidden = false;
       booksView.hidden = true;
       studentTab.classList.remove('active');
-      journalTab.classList.remove('active');
       adminTab.classList.add('active');
       booksTab.classList.remove('active');
     });
