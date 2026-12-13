@@ -428,7 +428,7 @@
     .admin-state { color:var(--green-deep); font-size:var(--type-small); }
     .history-row { grid-template-columns:2fr 7fr 3fr; border-top-color:var(--line); }
     .history-sentence { font-size:var(--type-body); }
-    .book-dialog { border:1px solid var(--line); border-radius:16px; }
+    .book-dialog { max-height:calc(100dvh - 24px); overflow-y:auto; border:1px solid var(--line); border-radius:16px; }
     .dialog-content h2 { color:var(--ink); font-size:26px; font-weight:700; }
     .dialog-close { border-color:var(--line); color:var(--green-deep); }
     .dialog-question { border-left:3px solid var(--green); border-radius:0 9px 9px 0; background:var(--green-pale); color:var(--green-deep); font-size:var(--type-body); }
@@ -561,6 +561,41 @@
       .date-picker-wrap { flex:1; }
       .date-picker-wrap input { flex:1; max-width:190px; }
     }
+    .book-search-row { grid-column:1 / -1; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--grid-gap); align-items:center; }
+    .book-search { grid-column:span 8; display:flex; align-items:center; gap:10px; min-height:50px; padding:0 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--muted); }
+    .book-search svg { flex:none; width:20px; height:20px; }
+    .book-search input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:var(--type-body); }
+    .book-search:focus-within { border-color:var(--green-mid); box-shadow:0 0 0 3px rgba(52,75,114,.12); }
+    .book-search input:focus-visible { outline:0; }
+    .grade-select-label { grid-column:span 4; display:flex; align-items:center; justify-content:flex-end; gap:10px; color:var(--muted); font-size:var(--type-small); }
+    .grade-select-label select { min-height:46px; padding:0 30px 0 12px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--green-deep); font:inherit; font-size:var(--type-small); }
+    .topic-intro { grid-column:1 / -1; display:grid; grid-template-columns:1fr auto; gap:7px 18px; align-items:center; padding:17px 20px; border:1px solid var(--green-light); border-radius:13px; background:var(--green-pale); }
+    .topic-intro h2 { margin:0; color:var(--green-deep); font-size:var(--type-title); }
+    .topic-intro p { grid-column:1; margin:0; color:var(--muted); font-size:var(--type-small); }
+    .topic-question { grid-column:2; grid-row:1 / span 2; max-width:420px; color:var(--green-deep); font-size:var(--type-small); font-weight:650; }
+    .book-card { display:flex; flex-direction:column; }
+    .book-info { display:flex; flex:1; flex-direction:column; align-items:flex-start; }
+    .book-blurb { min-height:0; }
+    .book-card-foot { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:10px; }
+    .book-level { color:var(--muted); font-size:var(--type-small); white-space:nowrap; }
+    .book-theme-label { color:var(--green-deep); font-size:var(--type-small); font-weight:700; }
+    .book-learning-details { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 20px; }
+    .book-learning-details div { padding:12px; border:1px solid var(--line); border-radius:9px; background:var(--green-pale); }
+    .book-learning-details dt { margin-bottom:4px; color:var(--green-deep); font-size:var(--type-small); font-weight:700; }
+    .book-learning-details dd { margin:0; color:var(--muted); font-size:var(--type-small); line-height:1.5; }
+    @media (max-width:800px) {
+      .book-search { grid-column:span 8; }
+      .grade-select-label { grid-column:span 4; }
+      .topic-question { max-width:300px; }
+    }
+    @media (max-width:520px) {
+      .book-search { grid-column:1 / -1; }
+      .grade-select-label { grid-column:1 / -1; justify-content:space-between; }
+      .grade-select-label select { flex:1; max-width:190px; }
+      .topic-intro { grid-template-columns:1fr; padding:14px; }
+      .topic-question { grid-column:1; grid-row:auto; max-width:none; }
+      .book-learning-details { grid-template-columns:1fr; }
+    }
   </style>
 </head>
 <body>
@@ -647,17 +682,24 @@
 
       <section class="recommendation-view" id="books-view" hidden>
         <div class="intro recommendation-intro">
-          <div class="eyebrow">오늘의 책 추천</div>
-          <h1>다음 책은<br>무엇을 읽어볼까요?</h1>
-          <p>모험과 우정, 마음이 자라는 이야기를 골라봤어요.</p>
-          <div class="reading-tip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 14.6 9l5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>어떤 책이 나에게 맞을지 모르겠다면, 제목을 눌러 줄거리와 읽을 때 생각해 볼 질문을 살펴보세요.</span></div>
+          <div class="eyebrow">IB PYP 탐구 책장</div>
+          <h1>책 한 권에서<br>질문 하나를 발견해요</h1>
+          <p>관심 있는 주제를 고르고, 이야기 속 질문을 따라가 봐요.</p>
+          <div class="reading-tip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 14.6 9l5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>책을 고른 다음 ‘자세히 보기’를 눌러 줄거리, 탐구 질문, 함께 생각할 개념을 살펴보세요.</span></div>
         </div>
+        <div class="book-search-row">
+          <label class="book-search" for="book-search-input"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="book-search-input" type="search" placeholder="책 제목이나 주제로 찾아보기" autocomplete="off"></label>
+          <label class="grade-select-label" for="grade-filter">읽기 수준
+            <select id="grade-filter"><option value="all">모두</option><option value="3학년">3학년</option><option value="3~4학년">3·4학년</option></select>
+          </label>
+        </div>
+        <section class="topic-intro" id="topic-intro" aria-live="polite"></section>
         <div class="recommendation-toolbar">
           <div class="filter-list" id="book-filters" aria-label="책 주제 선택"></div>
           <span class="book-total" id="book-total"></span>
         </div>
         <div class="book-grid" id="book-grid"></div>
-        <p class="footer-note">책은 읽는 사람마다 다르게 다가올 수 있어요.</p>
+        <p class="footer-note">첨부한 100권 목록에서 주제별로 먼저 18권을 소개해요. 책은 읽는 사람마다 다르게 다가올 수 있어요.</p>
       </section>
 
       <section class="admin-view" id="admin-view" hidden>
@@ -689,6 +731,7 @@
       <p class="dialog-byline" id="dialog-byline"></p>
       <p class="dialog-description" id="dialog-description"></p>
       <p class="dialog-question" id="dialog-question"></p>
+      <dl class="book-learning-details" id="book-learning-details"></dl>
       <button class="want-button" id="want-button" type="button">읽고 싶어요</button>
     </div>
   </dialog>
@@ -717,67 +760,154 @@
     const bookFilters = document.querySelector('#book-filters');
     const bookDialog = document.querySelector('#book-dialog');
     const wantButton = document.querySelector('#want-button');
+    const bookSearchInput = document.querySelector('#book-search-input');
+    const gradeFilter = document.querySelector('#grade-filter');
+    const topicIntro = document.querySelector('#topic-intro');
 
     const books = [
       {
-        title: '만복이네 떡집', author: '김리리', publisher: '비룡소', mark: '떡', color: '#b97a56',
-        category: '우정·마음', tags: ['우정', '마음 성장'],
-        blurb: '마음과 달리 말이 거칠게 나오는 만복이에게 신기한 떡집이 나타나요.',
-        description: '말썽꾸러기 만복이가 신기한 떡을 하나씩 맛보며 친구와 가족을 대하는 마음을 배워가는 이야기예요. 재미있는 상상과 따뜻한 변화가 함께 있어요.',
-        question: '만복이처럼 내 마음과 다르게 말이 나온 적이 있나요? 그때 어떤 기분이었나요?'
+        title:'틀려도 괜찮아', author:'마키타 신지 글 · 하세가와 토모코 그림', publisher:'토토북', format:'그림책', grade:'3학년', mark:'틀',
+        category:'우리는 누구인가', tags:['배움','용기'],
+        blurb:'틀리면서 함께 답을 찾아가는 교실의 모습을 다정하게 들려줘요.',
+        description:'교실은 틀리면 안 되는 곳이 아니라, 친구들과 함께 답을 찾아가는 곳이라고 이야기해요. 새로운 일에 도전할 때 느끼는 마음을 생각해 볼 수 있어요.',
+        question:'틀린 경험은 우리가 배우는 데 어떤 도움을 줄까요?', concept:'기능 · 배움, 실수, 용기', learner:'도전하는 사람', subjects:'국어 · 창의적 체험활동'
       },
       {
-        title: '푸른 사자 와니니', author: '이현', publisher: '창비', mark: '와', color: '#66866d',
-        category: '모험·동물', tags: ['모험', '동물'],
-        blurb: '초원의 작은 사자 와니니가 친구들과 함께 자기만의 길을 찾아가요.',
-        description: '무리에서 쫓겨난 어린 사자 와니니가 여러 동물 친구를 만나며 세상에서 살아가는 법을 배워요. 초원의 풍경과 생명들의 관계를 따라가는 모험 이야기예요.',
-        question: '와니니가 혼자일 때와 친구를 만났을 때, 무엇이 달라졌을까요?'
+        title:'너는 어떤 씨앗이니?', author:'최숙희 글·그림', publisher:'책읽는곰', format:'그림책', grade:'3학년', mark:'씨',
+        category:'우리는 누구인가', tags:['성장','나만의 모습'],
+        blurb:'저마다 다른 씨앗과 꽃에 빗대어 아이들의 가능성을 응원해요.',
+        description:'아이들을 서로 다른 씨앗과 꽃에 빗대어, 누구나 자기만의 모습으로 자라난다고 말해 주는 그림책이에요. 나의 장점과 앞으로의 가능성을 떠올리게 해요.',
+        question:'사람들은 저마다 어떻게 다르게 자라날까요?', concept:'변화 · 성장, 고유성, 가능성', learner:'성찰하는 사람', subjects:'도덕 · 과학'
       },
       {
-        title: '이상한 과자 가게 전천당', author: '히로시마 레이코 · 옮김 김정화', publisher: '길벗스쿨', mark: '福', color: '#b86155',
-        category: '상상·모험', tags: ['상상', '연작 동화'],
-        blurb: '행운의 손님만 찾아갈 수 있는 수상한 과자 가게의 이야기예요.',
-        description: '신비한 과자를 손에 넣은 사람들에게 어떤 일이 생길까요? 한 편씩 이어지는 이야기를 읽으며 선택과 욕심, 행운에 대해 생각해 볼 수 있어요.',
-        question: '원하는 것을 이루어 주는 과자가 있다면, 어떤 과자를 고르고 싶나요?'
+        title:'아홉 살 마음 사전', author:'박성우 글 · 김효은 그림', publisher:'창비', format:'지식정보책', grade:'3학년', mark:'마',
+        category:'우리는 누구인가', tags:['마음 낱말','표현'],
+        blurb:'아이들의 일상 장면으로 마음을 나타내는 낱말을 알려줘요.',
+        description:'기쁘고 서운하고 뿌듯한 마음을 나타내는 낱말을 아이들의 일상과 함께 소개해요. 내 마음을 더 정확한 말로 표현하는 연습을 할 수 있어요.',
+        question:'마음을 정확한 낱말로 표현하면 친구와의 관계가 어떻게 달라질까요?', concept:'연결 · 감정, 어휘, 관계', learner:'소통하는 사람', subjects:'국어 · 도덕'
       },
       {
-        title: '책 먹는 여우', author: '프란치스카 비어만 · 옮김 김경연', publisher: '주니어김영사', mark: '책', color: '#d09a55',
-        category: '상상·모험', tags: ['유머', '책 이야기'],
-        blurb: '책을 너무 좋아해 책을 먹어버리는 여우 아저씨의 유쾌한 이야기예요.',
-        description: '책을 읽고 소금과 후추를 뿌려 먹는 여우 아저씨가 새로운 이야기를 찾아 나서요. 책을 사랑하는 마음을 엉뚱하고 재미있게 그려낸 이야기예요.',
-        question: '내가 좋아하는 책을 음식에 빗댄다면 어떤 맛일까요?'
+        title:'작은 집 이야기', author:'버지니아 리 버튼 글·그림', publisher:'시공주니어', format:'그림책', grade:'3학년', mark:'집',
+        category:'우리가 속한 공간과 시간', tags:['장소','시간의 변화'],
+        blurb:'언덕 위 작은 집 주변이 시골에서 도시로 바뀌는 긴 시간을 담아요.',
+        description:'언덕 위에 지어진 작은 집 주변이 시간이 흐르며 시골에서 도시로 변해 가요. 장소의 모습이 바뀌면 그곳에 사는 사람들의 생활도 어떻게 달라지는지 살펴볼 수 있어요.',
+        question:'시간이 흐르면 우리가 사는 장소는 어떻게, 왜 변할까요?', concept:'변화 · 도시화, 시간, 장소', learner:'탐구하는 사람', subjects:'사회'
       },
       {
-        title: '5번 레인', author: '은소홀', publisher: '문학동네', mark: '5', color: '#5790a0',
-        category: '성장·도전', tags: ['도전', '수영'],
-        blurb: '수영을 좋아하는 초등학생 나루가 기록과 친구 사이에서 고민해요.',
-        description: '수영 선수 나루가 경기와 친구 관계를 겪으며 자신에게 정말 중요한 것이 무엇인지 찾아가는 이야기예요. 노력과 경쟁, 우정에 대해 함께 생각해 볼 수 있어요.',
-        question: '내가 좋아하는 일을 할 때, 결과와 과정 중 무엇이 더 중요할까요?'
+        title:'만희네 집', author:'권윤덕 글·그림', publisher:'길벗어린이', format:'그림책', grade:'3학년', mark:'만',
+        category:'우리가 속한 공간과 시간', tags:['집','생활 모습'],
+        blurb:'이사 간 만희가 새 집 안 구석구석을 둘러보며 생활을 발견해요.',
+        description:'좁은 연립 주택에서 할머니 댁으로 이사 간 만희가 집 안을 구석구석 살펴봐요. 집의 모양과 물건을 통해 그곳에 사는 사람들의 생활 모습을 발견해요.',
+        question:'집의 생김새에는 그곳에 사는 사람들의 생활이 어떻게 담겨 있을까요?', concept:'형태 · 집, 공간, 생활 문화', learner:'지식이 풍부한 사람', subjects:'사회 · 미술'
       },
       {
-        title: '긴긴밤', author: '루리', publisher: '문학동네', mark: '밤', color: '#53647e',
-        category: '우정·마음', tags: ['우정', '생명'],
-        blurb: '코뿔소와 어린 펭귄이 서로를 의지하며 바다를 향해 가요.',
-        description: '세상에 마지막 하나 남은 코뿔소와 어린 펭귄이 만나 서로의 곁을 지키는 이야기예요. 함께한다는 것과 생명을 돌보는 마음을 깊이 느낄 수 있어요.',
-        question: '누군가 곁에 있어 주어서 힘이 났던 순간이 있나요?'
+        title:'행복을 나르는 버스', author:'맷 데 라 페냐 글 · 크리스티안 로빈슨 그림', publisher:'비룡소', format:'그림책', grade:'3학년', mark:'버',
+        category:'우리가 속한 공간과 시간', tags:['동네','다양한 관점'],
+        blurb:'할머니와 버스를 타며 동네의 아름다움을 새롭게 바라봐요.',
+        description:'시제이는 할머니와 버스를 타고 마지막 정류장까지 가요. 익숙한 동네도 누구와 어떤 마음으로 바라보는지에 따라 다르게 보일 수 있음을 보여 줘요.',
+        question:'같은 동네도 바라보는 사람에 따라 어떻게 다르게 보일까요?', concept:'관점 · 도시, 이웃, 다양성', learner:'열린 마음을 지닌 사람', subjects:'사회 · 도덕'
       },
       {
-        title: '수일이와 수일이', author: '김우경', publisher: '우리교육', mark: '수', color: '#8c7aa7',
-        category: '상상·모험', tags: ['상상', '나 자신'],
-        blurb: '나와 똑같이 생긴 또 다른 내가 나타난다면 어떤 일이 생길까요?',
-        description: '학원에 가기 싫은 수일이가 꾀를 내다가 자기와 똑같은 존재를 만나게 돼요. 익숙한 일상에서 출발하는 판타지 모험으로, 나답게 산다는 것을 생각하게 해요.',
-        question: '나와 똑같은 친구가 하루 동안 대신해 준다면 무엇을 부탁하고 싶나요?'
+        title:'점', author:'피터 H. 레이놀즈 글·그림', publisher:'문학동네', format:'그림책', grade:'3학년', mark:'점',
+        category:'우리 자신을 표현하는 방법', tags:['표현','자신감'],
+        blurb:'점 하나에서 시작해 자신만의 그림을 찾아가는 베티의 이야기예요.',
+        description:'그림을 못 그린다고 생각한 베티가 종이에 점 하나를 찍어요. 선생님의 격려를 받은 작은 점은 점점 베티만의 표현으로 자라나요.',
+        question:'작은 시작은 어떻게 나만의 표현으로 자라날까요?', concept:'변화 · 창의성, 자신감, 격려', learner:'도전하는 사람', subjects:'미술 · 국어'
       },
       {
-        title: '불량한 자전거 여행', author: '김남중', publisher: '창비', mark: '길', color: '#6a8b9a',
-        category: '성장·도전', tags: ['여행', '가족'],
-        blurb: '자전거 여행길에서 새로운 사람과 풍경을 만나며 자라는 이야기예요.',
-        description: '집을 떠나 자전거 여행에 나선 호진이가 길 위에서 여러 사람을 만나고 자기 마음을 들여다봐요. 여행을 통해 가족과 나 자신을 새롭게 바라보게 되는 성장 이야기예요.',
-        question: '여행을 떠난다면 누구와 함께 가고, 무엇을 가장 보고 싶나요?'
+        title:'단어수집가', author:'피터 H. 레이놀즈 글·그림', publisher:'문학동네', format:'그림책', grade:'3학년', mark:'말',
+        category:'우리 자신을 표현하는 방법', tags:['낱말','나눔'],
+        blurb:'마음에 드는 낱말을 모으던 제롬이 말로 마음을 나눠요.',
+        description:'제롬은 마음에 드는 낱말을 모아요. 낱말들을 이어 생각과 마음을 전하면서 말이 사람들을 어떻게 이어 주는지 보여 줘요.',
+        question:'낱말은 우리의 생각과 마음을 어떻게 전할까요?', concept:'기능 · 낱말, 언어, 나눔', learner:'소통하는 사람', subjects:'국어'
+      },
+      {
+        title:'이게 정말 사과일까?', author:'요시타케 신스케 글·그림', publisher:'주니어김영사', format:'그림책', grade:'3학년', mark:'사',
+        category:'우리 자신을 표현하는 방법', tags:['상상','질문'],
+        blurb:'사과 하나를 두고 끝없이 질문하고 상상하는 아이를 만나요.',
+        description:'식탁 위 사과를 바라보며 “정말 사과일까?” 하고 질문을 이어 가요. 익숙한 물건을 새롭게 바라보는 상상과 생각의 즐거움을 느낄 수 있어요.',
+        question:'익숙한 사물도 다르게 바라보면 무엇이 될 수 있을까요?', concept:'형태 · 상상, 질문, 발상', learner:'탐구하는 사람', subjects:'국어 · 미술'
+      },
+      {
+        title:'배추흰나비 알 100개는 어디로 갔을까?', author:'권혁도 글·그림', publisher:'길벗어린이', format:'지식정보책', grade:'3학년', mark:'나',
+        category:'세계가 돌아가는 방식', tags:['나비','생명'],
+        blurb:'나비 알 100개를 따라가며 생명이 자라는 과정을 관찰해요.',
+        description:'배추흰나비 알 100개 가운데 몇 마리가 나비가 되는지 세밀한 그림으로 따라가요. 작은 생명들이 살아가는 과정과 먹이 관계를 관찰하는 과학 그림책이에요.',
+        question:'알 100개 가운데 왜 일부만 나비가 될 수 있을까요?', concept:'원인 · 한살이, 먹이 관계, 생존', learner:'탐구하는 사람', subjects:'과학'
+      },
+      {
+        title:'강아지똥', author:'권정생 글 · 정승각 그림', publisher:'길벗어린이', format:'그림책', grade:'3학년', mark:'강',
+        category:'세계가 돌아가는 방식', tags:['자연','순환'],
+        blurb:'쓸모없어 보이던 강아지똥이 민들레꽃을 피우는 데 도움을 줘요.',
+        description:'쓸모없다고 여겨진 강아지똥이 민들레를 만나 거름이 돼요. 자연 속에서 생명이 서로 도움을 주고받는 모습을 따뜻하게 들려줘요.',
+        question:'자연 속에서 정말 쓸모없는 것은 있을까요?', concept:'연결 · 순환, 분해, 가치', learner:'성찰하는 사람', subjects:'과학 · 도덕'
+      },
+      {
+        title:'과학자 에이다의 대단한 말썽', author:'안드레아 비티 글 · 데이비드 로버츠 그림', publisher:'천개의바람', format:'그림책', grade:'3학년', mark:'왜',
+        category:'세계가 돌아가는 방식', tags:['질문','실험'],
+        blurb:'“왜?”를 멈추지 않는 에이다가 실험으로 궁금증을 풀어요.',
+        description:'끝없이 “왜?”라고 묻는 에이다가 집 안에서 나는 냄새의 까닭을 실험으로 알아내려 해요. 질문하고 살펴보고 확인하는 과학 탐구의 과정을 만날 수 있어요.',
+        question:'질문은 과학자가 알아가는 과정에서 어떤 역할을 할까요?', concept:'기능 · 질문, 가설, 실험', learner:'탐구하는 사람', subjects:'과학'
+      },
+      {
+        title:'도서관에 간 사자', author:'미셸 누드슨 글 · 케빈 호크스 그림', publisher:'웅진주니어', format:'그림책', grade:'3학년', mark:'도',
+        category:'우리 자신을 조직하는 방법', tags:['규칙','공공장소'],
+        blurb:'도서관 규칙을 잘 지키던 사자가 곤란한 상황에서 선택해요.',
+        description:'도서관에 나타난 사자는 규칙을 잘 지켜요. 하지만 관장님을 돕기 위해 규칙을 어겨야 하는 순간을 만나며 규칙의 까닭을 생각하게 해요.',
+        question:'규칙은 왜 필요하고, 언제 다시 생각해 보아야 할까요?', concept:'기능 · 규칙, 예외, 공공장소', learner:'원칙을 지키는 사람', subjects:'사회 · 도덕'
+      },
+      {
+        title:'으뜸 헤엄이', author:'레오 리오니 글·그림', publisher:'마루벌', format:'그림책', grade:'3학년', mark:'헤',
+        category:'우리 자신을 조직하는 방법', tags:['협력','역할'],
+        blurb:'작은 물고기들이 힘을 모아 큰 물고기처럼 헤엄쳐요.',
+        description:'홀로 살아남은 작은 물고기 으뜸 헤엄이가 다른 물고기들과 힘을 모아요. 각자 맡은 역할이 모여 함께 어려움을 이겨 내는 모습을 보여 줘요.',
+        question:'친구들과 힘을 모으면 어떤 일을 더 잘 해낼 수 있을까요?', concept:'형태 · 협력, 역할, 조직', learner:'도전하는 사람', subjects:'도덕'
+      },
+      {
+        title:'고양이 해결사 깜냥 1: 아파트의 평화를 지켜라!', author:'홍민정 글 · 김재희 그림', publisher:'창비', format:'동화', grade:'3학년', mark:'깜',
+        category:'우리 자신을 조직하는 방법', tags:['이웃','직업'],
+        blurb:'아파트 경비원이 된 깜냥이 주민들의 크고 작은 문제를 도와요.',
+        description:'떠돌이 고양이 깜냥이 아파트 경비원이 되어 이웃들이 겪는 문제를 해결해요. 아파트를 함께 꾸려 가는 사람들과 여러 직업의 역할을 살펴볼 수 있어요.',
+        question:'동네의 여러 일은 이웃들의 생활과 어떻게 이어져 있을까요?', concept:'연결 · 직업, 이웃, 공동 주택', learner:'도전하는 사람', subjects:'사회 · 창의적 체험활동'
+      },
+      {
+        title:'쓰레기통 요정', author:'안녕달 글·그림', publisher:'책읽는곰', format:'그림책', grade:'3학년', mark:'요',
+        category:'우리 모두의 지구', tags:['재사용','가치'],
+        blurb:'버려진 물건들이 요정의 손에서 새로운 쓸모를 찾아요.',
+        description:'쓰레기통에 사는 요정이 버려진 물건들로 사람들의 소원을 들어줘요. 물건의 쓸모와 가치는 바라보는 방법에 따라 달라질 수 있음을 보여 줘요.',
+        question:'버려진 물건도 바라보는 사람에 따라 쓸모가 달라질까요?', concept:'관점 · 재사용, 가치, 소비', learner:'사고하는 사람', subjects:'도덕 · 미술'
+      },
+      {
+        title:'고라니 텃밭', author:'김병하 글·그림', publisher:'사계절', format:'그림책', grade:'3학년', mark:'고',
+        category:'우리 모두의 지구', tags:['야생 동물','공존'],
+        blurb:'텃밭 주인과 고라니가 함께 살아갈 방법을 찾아가요.',
+        description:'텃밭 채소를 먹으러 오는 고라니와 텃밭 주인이 만나요. 사람과 야생 동물이 서로의 생활을 생각하며 함께 살아갈 방법을 찾아가는 이야기예요.',
+        question:'사람과 야생 동물은 어떻게 함께 살아갈 수 있을까요?', concept:'관점 · 공존, 야생 동물, 서식지', learner:'열린 마음을 지닌 사람', subjects:'과학 · 도덕'
+      },
+      {
+        title:'플라스틱 섬', author:'이명애 글·그림', publisher:'사계절', format:'그림책', grade:'3~4학년', mark:'섬',
+        category:'우리 모두의 지구', tags:['바다','환경'],
+        blurb:'바다에 모인 플라스틱 쓰레기가 생물들에게 미치는 영향을 보여줘요.',
+        description:'바다를 떠돌던 플라스틱 쓰레기가 섬처럼 모이고, 그곳의 생물들이 위험에 빠져요. 우리가 버린 물건이 자연과 멀리 떨어진 생명에게도 영향을 줄 수 있음을 생각하게 해요.',
+        question:'우리가 버린 플라스틱은 바다 생물에게 어떤 영향을 줄까요?', concept:'원인 · 해양 쓰레기, 생태계, 소비', learner:'사고하는 사람', subjects:'과학'
       }
     ];
-    const bookCategories = ['전체', '상상·모험', '우정·마음', '성장·도전', '모험·동물'];
+    const bookCategories = [
+      '전체', '우리는 누구인가', '우리가 속한 공간과 시간', '우리 자신을 표현하는 방법',
+      '세계가 돌아가는 방식', '우리 자신을 조직하는 방법', '우리 모두의 지구'
+    ];
+    const topicDetails = {
+      '전체': ['여섯 가지 탐구 주제', '나와 공동체, 자연을 책으로 탐구해요.', '어떤 이야기와 질문이 가장 궁금한가요?'],
+      '우리는 누구인가': ['나와 마음을 알아보기', '정체성, 감정, 관계를 다루는 이야기예요.', '나는 어떤 사람이고, 서로를 어떻게 돌볼까요?'],
+      '우리가 속한 공간과 시간': ['장소와 시간의 변화 살펴보기', '집과 동네, 옛날과 오늘을 비교해 봐요.', '시간이 흐르면 우리가 사는 곳은 어떻게 달라질까요?'],
+      '우리 자신을 표현하는 방법': ['생각과 마음을 표현하기', '말과 그림, 상상으로 내 생각을 전하는 책이에요.', '사람마다 생각을 표현하는 방법은 어떻게 다를까요?'],
+      '세계가 돌아가는 방식': ['자연과 세상의 원리 찾기', '생명이 자라고 세상이 움직이는 까닭을 살펴봐요.', '무엇이 변화를 만들고, 서로 어떻게 연결될까요?'],
+      '우리 자신을 조직하는 방법': ['함께 지내는 약속과 역할', '규칙과 협력, 이웃의 역할을 생각해 봐요.', '함께 살아가려면 어떤 약속과 역할이 필요할까요?'],
+      '우리 모두의 지구': ['지구와 생명을 돌보기', '사람과 동물, 자연이 함께 사는 방법을 찾아봐요.', '우리가 지구를 위해 할 수 있는 일은 무엇일까요?']
+    };
     let selectedCategory = '전체';
+    let selectedGrade = 'all';
+    let searchQuery = '';
     let selectedBook = null;
     const savedBooks = new Set(JSON.parse(localStorage.getItem('book-note-wishlist-v1') || '[]'));
 
@@ -796,18 +926,32 @@
         });
         bookFilters.append(chip);
       });
+      const [topicTitle, topicDescription, topicQuestion] = topicDetails[selectedCategory];
+      topicIntro.replaceChildren();
+      const title = document.createElement('h2');
+      title.textContent = topicTitle;
+      const description = document.createElement('p');
+      description.textContent = topicDescription;
+      const question = document.createElement('span');
+      question.className = 'topic-question';
+      question.textContent = `함께 생각해요 · ${topicQuestion}`;
+      topicIntro.append(title, description, question);
     }
 
     function renderBooks() {
-      const shownBooks = selectedCategory === '전체'
-        ? books
-        : books.filter((book) => book.category === selectedCategory);
-      document.querySelector('#book-total').textContent = `${shownBooks.length}권 추천`;
+      const query = searchQuery.trim().toLocaleLowerCase();
+      const shownBooks = books.filter((book) => {
+        const matchesCategory = selectedCategory === '전체' || book.category === selectedCategory;
+        const matchesGrade = selectedGrade === 'all' || book.grade === selectedGrade;
+        const searchable = [book.title, book.author, book.publisher, book.category, book.blurb, book.question, ...book.tags].join(' ').toLocaleLowerCase();
+        return matchesCategory && matchesGrade && (!query || searchable.includes(query));
+      });
+      document.querySelector('#book-total').textContent = `${shownBooks.length}권`;
       bookGrid.replaceChildren();
       if (!shownBooks.length) {
         const empty = document.createElement('p');
         empty.className = 'no-books';
-        empty.textContent = '이 주제의 추천 책을 준비하고 있어요.';
+        empty.textContent = '조건에 맞는 책을 찾지 못했어요. 주제나 검색어를 바꿔볼까요?';
         bookGrid.append(empty);
         return;
       }
@@ -825,7 +969,7 @@
         mark.textContent = book.mark;
         const label = document.createElement('span');
         label.className = 'book-cover-label';
-        label.textContent = '오늘의 추천';
+        label.textContent = '탐구 도서';
         cover.append(spine, mark, label);
 
         const info = document.createElement('div');
@@ -847,12 +991,21 @@
         const blurb = document.createElement('p');
         blurb.className = 'book-blurb';
         blurb.textContent = book.blurb;
+        const foot = document.createElement('div');
+        foot.className = 'book-card-foot';
+        const theme = document.createElement('span');
+        theme.className = 'book-theme-label';
+        theme.textContent = book.category;
+        const level = document.createElement('span');
+        level.className = 'book-level';
+        level.textContent = book.grade;
+        foot.append(theme, level);
         const detail = document.createElement('button');
         detail.type = 'button';
         detail.className = 'book-detail-button';
-        detail.textContent = '책 자세히 보기';
+        detail.textContent = '탐구 질문 보기';
         detail.addEventListener('click', () => openBook(book));
-        info.append(tags, title, byline, blurb, detail);
+        info.append(tags, title, byline, blurb, foot, detail);
         card.append(cover, info);
         bookGrid.append(card);
       });
@@ -864,7 +1017,7 @@
       document.querySelector('#dialog-title').textContent = book.title;
       document.querySelector('#dialog-byline').textContent = `${book.author} · ${book.publisher}`;
       document.querySelector('#dialog-description').textContent = book.description;
-      document.querySelector('#dialog-question').textContent = `읽기 질문 · ${book.question}`;
+      document.querySelector('#dialog-question').textContent = `탐구 질문 · ${book.question}`;
       const tags = document.querySelector('#dialog-tags');
       tags.replaceChildren();
       book.tags.forEach((tag) => {
@@ -872,6 +1025,22 @@
         item.className = 'book-tag';
         item.textContent = tag;
         tags.append(item);
+      });
+      const details = document.querySelector('#book-learning-details');
+      details.replaceChildren();
+      [
+        ['핵심 개념', book.concept],
+        ['학습자상', book.learner],
+        ['함께 보는 교과', book.subjects],
+        ['책 종류 · 추천 학년', `${book.format} · ${book.grade}`]
+      ].forEach(([label, value]) => {
+        const wrapper = document.createElement('div');
+        const term = document.createElement('dt');
+        term.textContent = label;
+        const description = document.createElement('dd');
+        description.textContent = value;
+        wrapper.append(term, description);
+        details.append(wrapper);
       });
       updateWantButton();
       bookDialog.showModal();
@@ -894,6 +1063,15 @@
     document.querySelector('#dialog-close').addEventListener('click', () => bookDialog.close());
     bookDialog.addEventListener('click', (event) => {
       if (event.target === bookDialog) bookDialog.close();
+    });
+
+    bookSearchInput.addEventListener('input', () => {
+      searchQuery = bookSearchInput.value;
+      renderBooks();
+    });
+    gradeFilter.addEventListener('change', () => {
+      selectedGrade = gradeFilter.value;
+      renderBooks();
     });
 
     function deviceId() {
