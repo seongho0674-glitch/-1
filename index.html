@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>오늘의 한 줄 · 책장 노트</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f1e8;
+      --card: #fffdf8;
+      --ink: #302d27;
+      --muted: #777268;
+      --line: #e8e1d4;
+      --green: #42654d;
+      --green-dark: #31513b;
+      --gold: #d7a64b;
+      --soft-green: #edf2e9;
+      --shadow: 0 14px 40px rgba(59, 48, 31, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    button, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .page { width: min(100% - 40px, 1050px); margin: 0 auto; padding: 28px 0 72px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding: 5px 0 24px; border-bottom:1px solid #ded8cb; }
+    .brand { display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font-size:18px; font-weight:750; letter-spacing:-.03em; }
+    .brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:14px; color:white; background:var(--green); }
+    .brand-mark svg { width:23px; height:23px; }
+    .header-note { color:var(--muted); font-size:14px; }
+    main { padding-top:43px; }
+    .intro { max-width:700px; margin:0 auto 30px; text-align:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; margin-bottom:11px; color:var(--green); font-size:14px; font-weight:750; letter-spacing:.04em; }
+    .eyebrow::before,.eyebrow::after { content:""; width:22px; height:1px; background:#b9c4b3; }
+    h1 { margin:0; font-family: Georgia, "Batang", serif; font-size:clamp(35px, 5vw, 54px); font-weight:600; letter-spacing:-.06em; line-height:1.18; }
+    .intro p { margin:14px 0 0; color:var(--muted); font-size:17px; }
+    .layout { display:grid; grid-template-columns:minmax(0, 1.13fr) minmax(280px, .87fr); gap:22px; align-items:start; }
+    .panel { border:1px solid var(--line); border-radius:22px; background:var(--card); box-shadow:var(--shadow); }
+    .write-panel { padding:clamp(22px, 4vw, 34px); }
+    .section-label { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    .section-label h2 { margin:0; font-size:19px; letter-spacing:-.04em; }
+    .date-chip { color:var(--muted); font-size:13px; }
+    .prompt { margin:0 0 14px; color:var(--muted); font-size:15px; }
+    .input-wrap { position:relative; }
+    textarea { display:block; width:100%; min-height:172px; padding:20px 20px 38px; resize:vertical; border:1px solid #dcd5c8; border-radius:15px; outline:none; background:#fffefa; color:var(--ink); font-family:Georgia, "Batang", serif; font-size:21px; line-height:1.7; transition:border-color .18s, box-shadow .18s; }
+    textarea::placeholder { color:#aaa396; }
+    textarea:focus { border-color:#78917d; box-shadow:0 0 0 4px rgba(66,101,77,.11); }
+    .counter { position:absolute; right:15px; bottom:10px; color:#928c80; font-size:12px; }
+    .save-button { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:56px; margin-top:15px; border:0; border-radius:13px; background:var(--green); color:white; font-weight:750; cursor:pointer; transition:background .18s, transform .12s; }
+    .save-button:hover { background:var(--green-dark); }
+    .save-button:active { transform:scale(.99); }
+    .save-button:disabled { opacity:.72; cursor:wait; }
+    .save-button svg { width:19px; height:19px; }
+    .hint { display:flex; align-items:flex-start; gap:8px; margin:13px 2px 0; color:var(--muted); font-size:13px; }
+    .hint svg { flex:none; width:17px; height:17px; margin-top:2px; color:#8c987d; }
+    .notice { display:none; margin-top:15px; padding:13px 15px; border-radius:12px; font-size:14px; }
+    .notice.visible { display:block; }
+    .notice.error { color:#8a3d33; background:#fbefec; }
+    .notice.success { color:var(--green-dark); background:var(--soft-green); }
+    .side-column { display:grid; gap:18px; }
+    .feedback-panel { min-height:204px; padding:23px; background:#edf2e9; border-color:#dfe8dc; }
+    .feedback-heading { display:flex; align-items:center; gap:10px; margin-bottom:13px; }
+    .feedback-icon { display:grid; place-items:center; width:37px; height:37px; border-radius:12px; background:#dce8d8; color:var(--green); }
+    .feedback-icon svg { width:20px; height:20px; }
+    .feedback-heading h2 { margin:0; font-size:17px; }
+    .feedback-copy { min-height:54px; margin:0; color:#4c5c4c; font-family:Georgia, "Batang", serif; font-size:18px; line-height:1.65; }
+    .feedback-caption { margin:15px 0 0; color:#7a8576; font-size:12px; }
+    .list-panel { overflow:hidden; }
+    .list-heading { display:flex; align-items:center; justify-content:space-between; padding:19px 21px 15px; border-bottom:1px solid var(--line); }
+    .list-heading h2 { margin:0; font-size:17px; }
+    .count { min-width:28px; padding:2px 9px; border-radius:999px; background:#f1eee6; color:#6f695d; text-align:center; font-size:12px; font-weight:700; }
+    .entries { max-height:360px; overflow:auto; }
+    .empty-state { padding:26px 20px 30px; color:#8a857a; text-align:center; font-size:14px; }
+    .empty-state svg { display:block; width:31px; height:31px; margin:0 auto 8px; color:#b6b09f; }
+    .entry { padding:16px 21px 17px; border-bottom:1px solid #f0ece4; animation:arrive .3s ease both; }
+    .entry:last-child { border-bottom:0; }
+    .entry-date { display:block; margin-bottom:6px; color:#8b8578; font-size:12px; }
+    .entry-text { margin:0; font-family:Georgia, "Batang", serif; font-size:17px; line-height:1.6; overflow-wrap:anywhere; }
+    .footer-note { margin:25px 0 0; color:#8c867a; text-align:center; font-size:12px; }
+    @keyframes arrive { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:760px) {
+      .page { width:min(100% - 28px, 560px); padding-top:17px; }
+      header { padding-bottom:17px; }
+      .header-note { display:none; }
+      main { padding-top:32px; }
+      .intro { margin-bottom:23px; }
+      .intro p { font-size:15px; }
+      .layout { grid-template-columns:1fr; gap:16px; }
+      .write-panel { padding:21px; }
+      textarea { min-height:155px; font-size:19px; }
+      .side-column { gap:14px; }
+      .feedback-panel { min-height:0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#top" aria-label="책장 노트 홈">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.8c2.6-.8 4.9-.4 7 1.1v12c-2.1-1.5-4.4-1.9-7-1.1v-12Zm14 0c-2.6-.8-4.9-.4-7 1.1v12c2.1-1.5 4.4-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7v12" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span>책장 노트</span>
+      </a>
+      <span class="header-note">오늘 만난 문장을 천천히 모아요</span>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow">나의 독서 기록</div>
+        <h1 id="page-title">오늘의 마음에<br>남은 한 줄</h1>
+        <p>책을 읽다가 오래 간직하고 싶은 문장을 적어보세요.</p>
+      </section>
+
+      <div class="layout">
+        <section class="panel write-panel" aria-labelledby="write-title">
+          <div class="section-label">
+            <h2 id="write-title">마음에 든 문장을 적어주세요</h2>
+            <span class="date-chip" id="today-date"></span>
+          </div>
+          <p class="prompt">책에서 발견한 문장이나, 그 문장을 읽고 떠오른 생각도 좋아요.</p>
+          <form id="entry-form">
+            <div class="input-wrap">
+              <textarea id="sentence" maxlength="300" aria-label="오늘의 독서 한 줄" placeholder="예: 작은 친절은 멀리까지 여행한다." required></textarea>
+              <span class="counter" id="counter">0 / 300</span>
+            </div>
+            <button class="save-button" id="save-button" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h12l2.5 2.6v12.4H4.5v-15H5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 4.8v5h7v-5M8 19v-6h8v6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span>한 줄 저장하고 피드백 받기</span>
+            </button>
+          </form>
+          <p class="hint"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 14.6 9l5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>짧은 문장도 괜찮아요. 나만의 생각을 담아보세요.</span></p>
+          <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel feedback-panel" aria-labelledby="feedback-title" aria-live="polite">
+            <div class="feedback-heading">
+              <span class="feedback-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20.2s-7.5-4.3-7.5-10.1A4.1 4.1 0 0 1 12 7.8a4.1 4.1 0 0 1 7.5 2.3c0 5.8-7.5 10.1-7.5 10.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 12.1h2.1l1-2.2 1.5 4.2 1-2h1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <h2 id="feedback-title">오늘의 다정한 피드백</h2>
+            </div>
+            <p class="feedback-copy" id="feedback-copy">한 줄을 저장하면, 문장 속에 담긴 생각을 함께 들여다볼게요.</p>
+            <p class="feedback-caption" id="feedback-caption">문장을 적고 저장 버튼을 눌러보세요</p>
+          </section>
+
+          <section class="panel list-panel" aria-labelledby="list-title">
+            <div class="list-heading"><h2 id="list-title">차곡차곡 모인 문장</h2><span class="count" id="entry-count">0</span></div>
+            <div class="entries" id="entries">
+              <div class="empty-state" id="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5c2.5-.8 4.8-.4 7 1.1v12c-2.2-1.5-4.5-1.9-7-1.1v-12Zm14 0c-2.5-.8-4.8-.4-7 1.1v12c2.2-1.5 4.5-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                아직 기록이 없어요.<br>첫 번째 한 줄을 남겨보세요.
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <p class="footer-note">기록은 지금 사용 중인 기기에 저장돼요.</p>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'book-note-entries-v1';
+    const form = document.querySelector('#entry-form');
+    const textarea = document.querySelector('#sentence');
+    const counter = document.querySelector('#counter');
+    const button = document.querySelector('#save-button');
+    const notice = document.querySelector('#notice');
+    const feedbackCopy = document.querySelector('#feedback-copy');
+    const feedbackCaption = document.querySelector('#feedback-caption');
+    const entriesElement = document.querySelector('#entries');
+
+    const dateFormatter = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+    document.querySelector('#today-date').textContent = dateFormatter.format(new Date());
+
+    function getEntries() {
+      try {
+        const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(value) ? value : [];
+      } catch { return []; }
+    }
+
+    function renderEntries() {
+      const entries = getEntries();
+      document.querySelector('#entry-count').textContent = entries.length;
+      entriesElement.replaceChildren();
+      if (!entries.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5c2.5-.8 4.8-.4 7 1.1v12c-2.2-1.5-4.5-1.9-7-1.1v-12Zm14 0c-2.5-.8-4.8-.4-7 1.1v12c2.2-1.5 4.5-1.9 7-1.1v-12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>아직 기록이 없어요.<br>첫 번째 한 줄을 남겨보세요.';
+        entriesElement.append(empty);
+        return;
+      }
+      entries.forEach((entry) => {
+        const article = document.createElement('article');
+        article.className = 'entry';
+        const date = document.createElement('time');
+        date.className = 'entry-date';
+        date.dateTime = entry.createdAt;
+        date.textContent = dateFormatter.format(new Date(entry.createdAt));
+        const text = document.createElement('p');
+        text.className = 'entry-text';
+        text.textContent = entry.sentence;
+        article.append(date, text);
+        entriesElement.append(article);
+      });
+    }
+
+    function temporaryFeedback(sentence) {
+      const clean = sentence.trim();
+      const templates = [
+        '이 문장을 그냥 지나치지 않고 붙잡아 둔 마음이 참 좋아요. 책 속 장면을 오래 바라본 흔적이 느껴져요.',
+        '짧은 한 줄 안에 나만의 시선이 담겼어요. 어떤 마음으로 이 문장을 골랐는지 더 궁금해져요.',
+        '마음에 남은 문장을 잘 발견했어요. 오늘의 기록이 책과 나를 이어주는 작은 다리가 되겠어요.'
+      ];
+      const index = [...clean].reduce((sum, char) => sum + char.charCodeAt(0), 0) % templates.length;
+      return templates[index];
+    }
+
+    textarea.addEventListener('input', () => { counter.textContent = `${textarea.value.length} / 300`; });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const sentence = textarea.value.trim();
+      if (!sentence) {
+        notice.className = 'notice visible error';
+        notice.textContent = '한 줄을 먼저 적어주세요.';
+        textarea.focus();
+        return;
+      }
+
+      button.disabled = true;
+      button.querySelector('span').textContent = '문장을 저장하고 있어요…';
+      notice.className = 'notice';
+      feedbackCopy.textContent = '문장을 천천히 읽고 있어요…';
+      feedbackCaption.textContent = '잠시만 기다려주세요';
+
+      let feedback = '';
+      let isTemporary = false;
+      let apiIssue = '';
+      try {
+        const response = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sentence })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          apiIssue = data.errorCode === 'api_key_is_not_allowed'
+            ? 'Upstage 계정의 크레딧 또는 결제 설정을 확인해주세요.'
+            : data.errorCode === 'invalid_api_key'
+              ? 'Upstage에서 발급한 활성 API 키인지 확인해주세요.'
+              : '솔라 AI 서비스가 요청을 거절했어요. API 사용 설정을 확인해주세요.';
+          throw new Error('AI feedback unavailable');
+        }
+        feedback = data.feedback;
+      } catch {
+        feedback = temporaryFeedback(sentence);
+        isTemporary = true;
+      }
+
+      const entries = getEntries();
+      const createdAt = new Date().toISOString();
+      entries.unshift({ sentence, feedback, createdAt });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
+      catch {
+        notice.className = 'notice visible error';
+        notice.textContent = '기기에 저장 공간이 부족해요. 오래된 기록을 정리한 뒤 다시 시도해주세요.';
+      }
+
+      renderEntries();
+      feedbackCopy.textContent = feedback;
+      feedbackCaption.textContent = isTemporary ? '임시 피드백 · 실제 AI 연결 확인이 필요해요' : '솔라 AI가 문장을 읽고 전하는 피드백이에요';
+      notice.className = 'notice visible success';
+      notice.textContent = isTemporary
+        ? `한 줄은 저장했어요. 임시 피드백입니다.${apiIssue ? ` ${apiIssue}` : ''}`
+        : '한 줄을 저장했어요. 오늘의 문장을 잘 간직해둘게요.';
+      textarea.value = '';
+      counter.textContent = '0 / 300';
+      button.disabled = false;
+      button.querySelector('span').textContent = '한 줄 저장하고 피드백 받기';
+    });
+
+    renderEntries();
+  </script>
+</body>
+</html>
